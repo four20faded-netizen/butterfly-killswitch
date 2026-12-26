@@ -1,1 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Butterfly Killswitch — The Chrysalis Awaits</title>
+  <meta name="description" content="Butterfly Killswitch is a fictional esoteric order: twelve acolytes, one Chrysalis, and a threshold you may approach — or not — entirely on your own terms." />
+  <meta name="theme-color" content="#0b0a10" />
+  <meta property="og:title" content="Butterfly Killswitch — The Chrysalis Awaits" />
+  <meta property="og:description" content="Shed the skin. Keep the wings. An immersive fictional worldbuilding project." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Spectral:ital,wght@0,300;0,400;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="glyph-drift" aria-hidden="true">✦</div>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="tear" aria-hidden="true"></div>
+  <p class="subliminal" aria-hidden="true">it is already inside the cocoon</p>
 
+  <header class="nav">
+    <a class="sigil" href="#top" aria-label="Butterfly Killswitch, back to top">
+      <span class="sigil__mark" aria-hidden="true">◈</span>
+      Butterfly Killswitch
+    </a>
+    <nav aria-label="Sections">
+      <a href="founding.html"><span>0.</span> Founding</a>
+      <a href="#doctrine"><span>I.</span> Doctrine</a>
+      <a href="#twelve"><span>II.</span> The Twelve</a>
+      <a href="#roster"><span>III.</span> Roster</a>
+      <a href="#board"><span>IV.</span> Board</a>
+      <a href="#threshold"><span>V.</span> Threshold</a>
+      <a href="#disciple"><span>VI.</span> Disciple</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero__text">
+        <p class="eyebrow load" style="--d:0">A fictional esoteric order · est. in story only</p>
+        <h1 class="load" style="--d:1">
+          <span class="h1__line glitch" data-text="Shed the skin.">Shed the skin.</span>
+          <em class="h1__line h1__line--wings glitch" data-text="Keep the wings.">Keep the wings.</em>
+        </h1>
+        <p class="intro load" style="--d:2">
+          Beneath the noise of the ordinary world, twelve acolytes gather around
+          the one who remembers what you were before you learned to hide it.
+          <span class="whisper" data-swap="The Chrysalis is listening.|The Chrysalis is closer than it was.|The Chrysalis has learned your name.">The Chrysalis is listening.</span>
+        </p>
+        <div class="buttons load" style="--d:3">
+          <a class="button button--primary" href="#threshold">Approach the Threshold</a>
+          <a class="button" href="founding.html">Read the Founding</a>
+        </div>
+      </div>
+
+      <figure class="hero__sigil load" style="--d:2" aria-hidden="true">
+        <svg viewBox="-220 -220 440 440" class="moth">
+          <defs>
+            <radialGradient id="halo" cx="0" cy="0" r="220" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#a983ff" stop-opacity=".32" />
+              <stop offset=".55" stop-color="#ff8cc6" stop-opacity=".06" />
+              <stop offset="1" stop-color="#ff8cc6" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="wingfill" x1="0" y1="-1" x2="0" y2="1">
+              <stop offset="0" stop-color="#ff8cc6" stop-opacity=".22" />
+              <stop offset="1" stop-color="#a983ff" stop-opacity=".05" />
+            </linearGradient>
+          </defs>
+          <circle r="220" fill="url(#halo)" />
+          <g class="moth__rings">
+            <circle r="196" />
+            <circle r="168" stroke-dasharray="2 9" />
+            <path d="M0 -196 L196 0 L0 196 L-196 0 Z" />
+          </g>
+          <g class="moth__ticks"></g>
+          <g class="moth__wings">
+            <g class="wing wing--r">
+              <path d="M0 -12 C44 -132 178 -160 168 -64 C162 -18 86 2 0 0 Z" />
+              <path d="M0 6 C66 12 140 44 118 108 C98 160 32 96 0 22 Z" />
+              <path class="wing__vein" d="M0 -6 C50 -60 110 -96 150 -88 M0 10 C40 30 80 60 104 98" />
+              <circle class="wing__eye" cx="112" cy="-70" r="14" />
+            </g>
+            <g class="wing wing--l">
+              <path d="M0 -12 C44 -132 178 -160 168 -64 C162 -18 86 2 0 0 Z" />
+              <path d="M0 6 C66 12 140 44 118 108 C98 160 32 96 0 22 Z" />
+              <path class="wing__vein" d="M0 -6 C50 -60 110 -96 150 -88 M0 10 C40 30 80 60 104 98" />
+              <circle class="wing__eye" cx="112" cy="-70" r="14" />
+            </g>
+          </g>
+          <g class="moth__body">
+            <path d="M0 -46 C9 -30 9 60 0 82 C-9 60 -9 -30 0 -46 Z" />
+            <path class="antenna" d="M-2 -44 C-14 -80 -30 -96 -46 -100 M2 -44 C14 -80 30 -96 46 -100" />
+          </g>
+          <line class="moth__switch" x1="-206" y1="0" x2="206" y2="0" />
+        </svg>
+        <figcaption class="hero__caption">fig. 1 — the sigil, mid-molt</figcaption>
+      </figure>
+
+      <a class="scroll-cue" href="#doctrine" aria-label="Scroll to the doctrine">
+        <span></span>
+      </a>
+    </section>
+
+    <!-- DOCTRINE -->
+    <section class="doctrine" id="doctrine">
+      <header class="section-head reveal">
+        <span class="section-head__num">I.</span>
+        <h2>The doctrine of becoming</h2>
+      </header>
+
+      <div class="doctrine__body">
+        <p class="manifesto reveal">
+          We do not promise salvation. We offer a <em>mirror</em>, a <em>name</em>,
+          and a <em>door</em>. Transformation begins when the self you perform can
+          no longer contain the self you are.
+        </p>
+
+        <ol class="tenets reveal">
+          <li>
+            <span class="tenets__k">The mirror</span>
+            <span>Sees what you repeat without asking why.</span>
+          </li>
+          <li>
+            <span class="tenets__k">The name</span>
+            <span>Is chosen, never given. It may be changed at will.</span>
+          </li>
+          <li>
+            <span class="tenets__k">The door</span>
+            <span>Opens both ways. It was never <span class="nowrap">locked.<button type="button" class="keyhole" aria-label="Try the door" data-door="door.html"><svg viewBox="0 0 12 18" aria-hidden="true"><circle cx="6" cy="5.5" r="3.6" /><path d="M4.1 8 L2.8 16.4 H9.2 L7.9 8 Z" /></svg></button></span></span>
+          </li>
+        </ol>
+      </div>
+
+      <aside class="warning reveal" aria-label="Safety notice">
+        <span class="warning__label">Out of character</span>
+        <p>
+          This is an immersive fictional experience. No real-world initiation,
+          coercion, isolation, injury, substance use, or unsafe transformation
+          is involved. Participation is voluntary and may end at any time.
+        </p>
+      </aside>
+    </section>
+
+    <!-- THE TWELVE -->
+    <section class="twelve" id="twelve">
+      <header class="section-head reveal">
+        <span class="section-head__num">II.</span>
+        <h2>The twelve seats</h2>
+      </header>
+
+      <div class="council">
+        <div class="council__wheel reveal" data-active="">
+          <svg viewBox="-200 -200 400 400" role="img" aria-labelledby="wheel-title">
+            <title id="wheel-title">A ring of twelve seats in three arcs of four, around the Chrysalis at the centre</title>
+            <circle class="wheel__orbit" r="150" />
+            <path class="wheel__arc" data-group="witnesses" d="" />
+            <path class="wheel__arc" data-group="keepers" d="" />
+            <path class="wheel__arc" data-group="wings" d="" />
+            <g class="wheel__seats"></g>
+            <g class="wheel__core">
+              <circle r="44" />
+              <circle r="30" class="wheel__core-inner" />
+              <text y="5" text-anchor="middle">◈</text>
+            </g>
+          </svg>
+          <p class="council__core-label">the Chrysalis</p>
+        </div>
+
+        <ul class="orders">
+          <li class="order reveal" data-group="witnesses" tabindex="0">
+            <span class="order__num">Seats 01 — 04</span>
+            <h3>The Witnesses</h3>
+            <p>
+              They observe the hidden patterns: what you repeat, what you avoid,
+              and what changes when nobody is watching.
+            </p>
+          </li>
+          <li class="order reveal" data-group="keepers" tabindex="0">
+            <span class="order__num">Seats 05 — 08</span>
+            <h3>The Keepers</h3>
+            <p>
+              They preserve the symbols, stories, and rituals of the order,
+              ensuring every transformation remains chosen and understood.
+            </p>
+          </li>
+          <li class="order reveal" data-group="wings" tabindex="0">
+            <span class="order__num">Seats 09 — 12</span>
+            <h3>The Wings</h3>
+            <p>
+              They have crossed the threshold and returned with a different
+              question: <em>if you could change, what would you refuse to lose?</em>
+            </p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ROSTER -->
+    <section class="roster" id="roster">
+      <header class="section-head reveal">
+        <span class="section-head__num">III.</span>
+        <h2>The acolyte roster</h2>
+        <span class="roster__stamp">ledger copy · do not remove from the chamber</span>
+      </header>
+
+      <p class="roster__lede reveal">
+        Twelve chairs, twelve chosen names. Entries are amended by the Keepers at
+        each molt. Where a line has been struck through, the acolyte asked to be
+        forgotten, and was.
+      </p>
+
+      <ol class="ledger reveal" aria-label="Acolytes of the order">
+        <li data-status="present"><span class="ledger__seat">I</span><span class="ledger__name">Vesper Lull</span><span class="ledger__order">Witness</span><span class="ledger__note">Counts the times you blink.</span><span class="ledger__status">present</span></li>
+        <li data-status="present"><span class="ledger__seat">II</span><span class="ledger__name">Ondine Marrow</span><span class="ledger__order">Witness</span><span class="ledger__note">Has never been seen to sleep.</span><span class="ledger__status">present</span></li>
+        <li data-status="molting"><span class="ledger__seat">III</span><span class="ledger__name">The Hollow Saint</span><span class="ledger__order">Witness</span><span class="ledger__note">Speaks only in the second person.</span><span class="ledger__status">molting</span></li>
+        <li data-status="struck"><span class="ledger__seat">IV</span><span class="ledger__name"><s>████████ ██████</s></span><span class="ledger__order">Witness</span><span class="ledger__note">Asked to be forgotten.</span><span class="ledger__status">struck</span></li>
+        <li data-status="present"><span class="ledger__seat">V</span><span class="ledger__name">Cassius Pale</span><span class="ledger__order">Keeper</span><span class="ledger__note">Keeps the jars. Labels none of them.</span><span class="ledger__status">present</span></li>
+        <li data-status="present"><span class="ledger__seat">VI</span><span class="ledger__name">Mother Silk</span><span class="ledger__order">Keeper</span><span class="ledger__note">Wove the first cocoon from her own hair.</span><span class="ledger__status">present</span></li>
+        <li data-status="unaccounted"><span class="ledger__seat">VII</span><span class="ledger__name">Ilse Thorne</span><span class="ledger__order">Keeper</span><span class="ledger__note">Last entry written in a different hand.</span><span class="ledger__status">unaccounted for</span></li>
+        <li data-status="present"><span class="ledger__seat">VIII</span><span class="ledger__name">Brother Ninefold</span><span class="ledger__order">Keeper</span><span class="ledger__note">Remembers every name you have discarded.</span><span class="ledger__status">present</span></li>
+        <li data-status="molting"><span class="ledger__seat">IX</span><span class="ledger__name">Lumen Ashgrove</span><span class="ledger__order">Wing</span><span class="ledger__note">Returned with too many shadows.</span><span class="ledger__status">molting</span></li>
+        <li data-status="present"><span class="ledger__seat">X</span><span class="ledger__name">Sable Quietus</span><span class="ledger__order">Wing</span><span class="ledger__note">Answers before you ask.</span><span class="ledger__status">present</span></li>
+        <li data-status="present"><span class="ledger__seat">XI</span><span class="ledger__name">Wren Ossuary</span><span class="ledger__order">Wing</span><span class="ledger__note">Hums a song nobody taught her.</span><span class="ledger__status">present</span></li>
+        <li data-status="vacant" class="ledger__vacant"><span class="ledger__seat">XII</span><span class="ledger__name">— vacant —</span><span class="ledger__order">Wing</span><span class="ledger__note">The chair is warm.</span><span class="ledger__status">awaiting</span></li>
+      </ol>
+      <p class="roster__fine reveal">All names, roles and histories are fictional characters in this story world.</p>
+    </section>
+
+    <!-- BOARD -->
+    <section class="board" id="board">
+      <header class="section-head reveal">
+        <span class="section-head__num">IV.</span>
+        <h2>The confession board</h2>
+      </header>
+
+      <div class="board__grid">
+        <div class="board__compose reveal">
+          <p class="intro">
+            Write something down. Nail it to the board for the others to read, or
+            hold it to the flame and watch it go. What burns is never stored.
+          </p>
+          <form class="note-form" autocomplete="off">
+            <p class="hp" aria-hidden="true"><label>Leave empty <input name="website" tabindex="-1" /></label></p>
+            <div class="field">
+              <label for="note-author">Signed <span class="opt">(optional)</span></label>
+              <input id="note-author" name="author" type="text" maxlength="40" placeholder="anonymous moth" />
+            </div>
+            <fieldset class="field signs">
+              <legend>Mark <span class="opt">(optional)</span></legend>
+              <div class="signs__row">
+                <label><input type="radio" name="symbol" value="☽" /><span>☽</span></label>
+                <label><input type="radio" name="symbol" value="✶" /><span>✶</span></label>
+                <label><input type="radio" name="symbol" value="◈" /><span>◈</span></label>
+                <label><input type="radio" name="symbol" value="∴" /><span>∴</span></label>
+                <label><input type="radio" name="symbol" value="✕" /><span>✕</span></label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="note-body">The message</label>
+              <div class="paper">
+                <textarea id="note-body" name="body" rows="5" maxlength="600" required aria-describedby="note-count note-error" placeholder="Something you have never said aloud…"></textarea>
+              </div>
+              <div class="field__meta">
+                <span class="field__error" id="note-error" role="alert"></span>
+                <span class="field__count" id="note-count">0 / 600</span>
+              </div>
+            </div>
+            <div class="note-form__actions">
+              <a class="button button--primary" href="https://butterfly-killswitch.netlify.app/#board">Nail one to the board</a>
+              <button class="button button--burn" type="submit" value="burn">🜂 Burn it unread</button>
+            </div>
+            <p class="invite__status note-form__status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div class="board__wall reveal">
+          <div class="board__wall-head">
+            <span>pinned offerings</span>
+            <span class="board__count" aria-live="polite"></span>
+          </div>
+          <ul class="notes" aria-label="Messages on the board"></ul>
+          <p class="notes__empty">The pinned offerings hang in another room. <a href="https://butterfly-killswitch.netlify.app/#board">Read the board</a></p>
+          <p class="board__fine">Messages are public. Only the browser that pinned a message can burn it, and burning deletes it for good.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- THRESHOLD -->
+    <section class="threshold" id="threshold">
+      <header class="section-head reveal">
+        <span class="section-head__num">V.</span>
+        <h2>Request an invitation</h2>
+      </header>
+
+      <div class="threshold__grid">
+        <div class="threshold__lede reveal">
+          <p class="intro">
+            Leave a name, a symbol, or nothing at all. The threshold is a story
+            prompt — not a contract. You remain in control of every step.
+          </p>
+          <p class="threshold__fine">
+            Messages are read by the people writing this world and may inspire
+            future chapters. Please don’t share anything you’d want kept private.
+          </p>
+        </div>
+
+        <div class="altar reveal">
+          <p class="pane__text">Invitations are received at the original threshold.</p>
+          <a class="button button--primary" href="https://butterfly-killswitch.netlify.app/#threshold">Send into the dark</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DISCIPLE -->
+    <section class="disciple" id="disciple" data-state="gate">
+      <header class="section-head reveal">
+        <span class="section-head__num">VI.</span>
+        <h2>Become a disciple</h2>
+      </header>
+
+      <div class="disciple__grid">
+        <div class="disciple__lede reveal">
+          <p class="intro">
+            Take a name the order can call you by. Prove the address is yours.
+            When you answer the letter, the cocoon closes around you, and you
+            become a disciple of the Chrysalis.
+          </p>
+          <ol class="rite">
+            <li><span class="rite__n">01</span><span><b>Choose a name.</b> Not the one you were given.</span></li>
+            <li><span class="rite__n">02</span><span><b>Answer the letter.</b> Its subject will not make sense yet.</span></li>
+            <li><span class="rite__n">03</span><span><b>Wait.</b> Further instructions arrive in their own time.</span></li>
+          </ol>
+          <p class="threshold__fine">
+            Out of character: this is a fictional alternate reality game. Your email
+            is used only to verify your account and to send sign-in letters. You can
+            sign out or ask to be forgotten at any time.
+          </p>
+        </div>
+
+        <div class="altar initiation reveal" aria-live="polite">
+          <div class="pane">
+            <h3 class="pane__title">The cocoon is spun elsewhere.</h3>
+            <p class="pane__text">Take a name, or return to one, at the original threshold.</p>
+            <a class="button button--primary" href="https://butterfly-killswitch.netlify.app/#disciple">Become a disciple</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Butterfly Killswitch © 2026</span>
+    <span class="footer__sep">◈</span>
+    <span>Fictional worldbuilding project</span>
+    <span class="footer__sep">◈</span>
+    <span>Every door here opens both ways</span>
+  </footer>
+
+  <div class="door-overlay" hidden aria-hidden="true">
+    <div class="door-overlay__frame">
+      <div class="door-overlay__light"></div>
+      <div class="door-overlay__leaf">
+        <span class="door-overlay__panel"></span>
+        <span class="door-overlay__panel"></span>
+        <span class="door-overlay__knob"></span>
+      </div>
+    </div>
+    <p class="door-overlay__caption">it was never locked</p>
+  </div>
+
+  <script src="main.js" defer></script>
+</body>
+</html>

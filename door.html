@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Butterfly Killswitch</title>
+<meta name="claude:search" content="Butterfly Killswitch is a pixel-art point-and-click horror game in three acts. You play a grad student who trades memories with a confined cult founder, then goes to a sunlit Texas commune to find her missing classmate before its midsummer festival. Explore scenes, make choices that change how much you belong and how much the farm suspects you, find hidden amber butterflies and reach one of four endings. Psychological, daylight folk horror with film grain.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0e10;--ink:#ece8df;--mute:#9a9ea6;--amber:#E0A43A;--line:#2a2d33;--panel:#15171b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;margin:0;line-height:1.05}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid #f3d08a;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{max-width:1000px;margin:0 auto;padding:20px 16px 10px;display:flex;align-items:flex-end;gap:12px 20px;flex-wrap:wrap}
+header h1{font-size:clamp(30px,5vw,46px)}
+header p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.tools{margin-left:auto;display:flex;gap:8px}
+.tb{min-height:44px;padding:8px 14px;border:1px solid var(--line);background:var(--panel);border-radius:8px;font-weight:500}
+.tb:hover{border-color:#555}
+a.tb{display:inline-flex;align-items:center;text-decoration:none;color:var(--mute)}a.tb:hover{color:var(--ink)}
+</style>
+<header>
+  <div><h1>Butterfly Killswitch</h1><p>Find Theo before the Eclosion. Everyone here is so kind.</p></div>
+  <div class="tools"><a class="tb" href="index.html#doctrine" title="Go back through the door">&larr; Leave</a><button class="tb" id="snd">Sound off</button><button class="tb" id="rst">Restart</button></div>
+</header>
+
+<style>
+#wrap{max-width:1000px;margin:0 auto;padding:0 16px 40px}
+#hud{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:8px 2px;font-size:14px;color:var(--mute);min-height:40px}
+#hud b{color:var(--ink);font-weight:600}
+.meter{display:inline-flex;gap:3px;vertical-align:middle;margin-left:6px}
+.meter i{width:9px;height:9px;border-radius:2px;background:#2b2e35}
+.meter.u i.on{background:#6aa0d8}.meter.b i.on{background:#f1ead8}.meter.s i.on{background:#c8473a}
+#frame{position:relative;background:#000;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+canvas{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;touch-action:manipulation}
+#frame::after{content:'';position:absolute;inset:0 0 auto 0;aspect-ratio:16/9;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,#000a 100%)}
+#hint{position:absolute;left:10px;top:10px;z-index:2;background:#000b;padding:3px 9px;border-radius:4px;font-size:13px;pointer-events:none}
+#hint:empty{display:none}
+#chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0 0}
+.chip{min-height:44px;padding:8px 14px;border-radius:22px;border:1px solid #3a3e46;background:var(--panel);font-size:15px}
+.chip:hover{border-color:#8a8f99}
+.chip.act{border-color:#d9d3c2;background:#22241f}
+.chip small{color:var(--mute);margin-left:6px;font-size:13px}
+#help{color:var(--mute);font-size:14px;margin:14px 0 0}
+</style>
+<div id="wrap">
+<div id="hud"></div>
+<div id="frame">
+  <canvas id="cv" width="320" height="180" aria-label="Game scene"></canvas>
+  <div id="hint"></div>
+
+<style>
+#dlg{position:relative;background:#0c0d10;border-top:1px solid #3a3e46;padding:14px 16px;cursor:pointer}
+#dlg[hidden]{display:none}
+#who{font:600 14px 'Space Grotesk',sans-serif;letter-spacing:.02em;margin-bottom:4px}
+#txt{font-size:16px;line-height:1.5;min-height:3em;white-space:pre-line}
+#more{position:absolute;right:14px;bottom:8px;color:var(--mute);font-size:13px}
+#opts{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+#opts:empty{display:none}
+#opts button{text-align:left;min-height:44px;padding:9px 12px;border-radius:6px;border:1px solid #3a3e46;background:#191b20;font-size:15px}
+#opts button:hover:not(:disabled){border-color:#d9d3c2}
+#opts button:disabled{opacity:.45;cursor:not-allowed}
+#opts button small{display:block;color:var(--mute);font-size:13px}
+</style>
+  <div id="dlg" hidden role="dialog" aria-live="polite"><div id="who"></div><div id="txt"></div><div id="opts"></div><div id="more"></div></div>
+
+<style>
+.ov{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:safe center;overflow:auto;text-align:center;padding:20px;background:#000d}
+.ov[hidden]{display:none}
+#card h2{font-size:clamp(30px,6vw,52px);color:#f3efe6}
+#card p{color:var(--mute);margin:10px 0 0;font-size:16px}
+#title{background:radial-gradient(ellipse at 50% 40%,#1a2236cc,#000e 70%)}
+#title h2{font-size:clamp(34px,7vw,64px)}
+#title p{max-width:520px;color:#c4c7cd;margin:12px 0 20px}
+.big{min-height:48px;padding:10px 22px;border-radius:8px;border:1px solid #d9d3c2;background:#f1ead8;color:#121212;font-weight:600;margin:4px}
+.big.alt{background:transparent;color:var(--ink);border-color:#555}
+#end{overflow:auto;justify-content:flex-start;padding-top:28px}
+#end h2{font-size:clamp(28px,5vw,46px);color:var(--amber)}
+#end .et{max-width:600px;color:#d8d5cc;margin:12px auto;white-space:pre-line;font-size:16px}
+#end .letters{font:700 26px 'Space Grotesk',sans-serif;letter-spacing:.4em;margin:8px 0;color:var(--amber)}
+#end small{color:var(--mute);display:block;margin-bottom:12px}
+@media(max-width:600px){#title h2{font-size:28px}#title p{font-size:14px;margin:6px 0 10px}#end{position:fixed;z-index:50}#card h2{font-size:26px}}
+</style>
+  <div id="card" class="ov" hidden><h2 id="cardT"></h2><p id="cardS"></p></div>
+  <div id="title" class="ov"><h2>Butterfly Killswitch</h2><p>Wren Avila studies online cults. Her classmate Theo joined one and stopped answering. Every person has a killswitch, they say: one memory the old self can't survive without.</p><div><button class="big" id="newg">Begin</button><button class="big alt" id="cont" hidden>Continue</button></div></div>
+  <div id="end" class="ov" hidden></div>
+
+<style>
+#forum{position:absolute;inset:0;z-index:7;background:#0b1220;display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);font-size:14px}
+#forum[hidden]{display:none}
+#fl{border-right:1px solid #1f2b45;overflow:auto;padding:10px}
+#fl h3{font-size:16px;color:#cfe2ff;margin:4px 4px 10px;display:flex;align-items:center;gap:8px}
+#fl h3 span{width:10px;height:10px;background:var(--amber);border-radius:50%}
+#fl button{display:block;width:100%;text-align:left;min-height:44px;padding:8px;margin-bottom:4px;border-radius:5px;border:1px solid #1f2b45;background:#0f182c;color:#cdd8ee;font-size:14px}
+#fl button.rd{color:#7d8aa5}
+#fb{overflow:auto;padding:14px 18px;color:#cdd8ee}
+#fb h4{margin:0 0 4px;font:600 17px 'Space Grotesk',sans-serif;color:#e8f0ff}
+#fb .by{color:#7d8aa5;font-size:13px;margin-bottom:10px}
+#fb p{margin:0 0 10px}
+#fb input{font-size:16px;min-height:44px;padding:8px;border-radius:5px;border:1px solid #2c3b5c;background:#0f182c;color:#fff;width:min(100%,220px)}
+#fx{position:absolute;right:8px;top:8px;min-height:40px;padding:6px 12px;border-radius:6px;border:1px solid #2c3b5c;background:#0f182c;color:#cfe2ff}
+@media(max-width:600px){#forum{position:fixed;z-index:50;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}#fl{border-right:0;border-bottom:1px solid #1f2b45;max-height:45%}}
+</style>
+  <div id="forum" hidden><div id="fl"></div><div id="fb"></div><button id="fx">Close laptop</button></div>
+</div>
+<div id="chips" aria-label="Things to look at"></div>
+<p id="help">Click or tap things in the scene, or use the buttons under it. Some amber butterflies are hidden in the scenes. Any amber you see means the Society is near.</p>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const cv=$('cv'),g=cv.getContext('2d');g.imageSmoothingEnabled=false;
+const AMB='#E0A43A';
+const fresh=()=>({scene:'room',act:1,f:{},mem:[],ans:[],und:0,bel:0,sus:0,day:1,phase:'',bf:[],read:[],ending:null});
+let S=fresh();
+let busy=false;
+
+/* ---------- save ---------- */
+const KEY='bk-save-1';
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));return s&&s.scene?s:null}catch(e){return null}}
+window.claude?.hot?.snapshot?.(()=>S);
+
+/* ---------- drawing helpers ---------- */
+const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
+const A=(a,fn)=>{g.globalAlpha=a;fn();g.globalAlpha=1};
+function poly(pts,c){g.fillStyle=c;g.beginPath();g.moveTo(pts[0],pts[1]);for(let i=2;i<pts.length;i+=2)g.lineTo(pts[i],pts[i+1]);g.closePath();g.fill()}
+function fig(x,y,o={}){
+  g.save();g.translate(Math.round(x),Math.round(y));const s=o.s||1;g.scale(s,s);
+  const d=(a,b,c,e,col)=>{g.fillStyle=col;g.fillRect(a,b,c,e)};
+  const one=o.one,sk=one||o.sk||'#c99a74',hr=one||o.hr||'#2b1d14',tp=one||o.tp||'#777',bt=one||o.bt||'#3a3a44';
+  if(o.dress){d(-4,-20,8,17,tp);d(-5,-4,10,4,tp)}else{d(-3,-9,2,9,bt);d(1,-9,2,9,bt);d(-4,-20,8,12,tp)}
+  d(-5,-19,1,9,tp);d(4,-19,1,9,tp);
+  d(-3,-26,6,6,sk);d(-3,-27,6,2,hr);
+  if(o.back)d(-3,-26,6,5,hr);else if(o.long){d(-4,-26,1,8,hr);d(3,-26,1,8,hr)}
+  if(!o.back&&!one){d(-2,-24,1,1,'#2a2220');d(1,-24,1,1,'#2a2220');if(o.smile)d(-1,-22,3,1,'#8a4a3a')}
+  if(o.hat){d(-6,-27,12,1,one||o.hat);d(-3,-30,6,3,one||o.hat)}
+  if(o.crown&&!one)[-3,-1,1,3].forEach(i=>d(i,-28,1,1,'#f0b820'));
+  if(o.lit&&!one)d(2,-26,1,6,o.lit);
+  g.restore();
+}
+function fly(x,y,t,seed=0){
+  const ph=(t+seed)%3.2,f=ph<.7?Math.abs(Math.sin(t*26)):1;
+  const w=Math.max(1,Math.round(4*f));
+  R(x-w,y-3,w,3,AMB);R(x+1,y-3,w,3,AMB);R(x-Math.ceil(w*.7),y,Math.ceil(w*.7),2,AMB);R(x+1,y,Math.ceil(w*.7),2,AMB);
+  R(x,y-3,1,5,'#3a2408');
+}
+function flowers(y,t,col='#e8b020'){
+  for(let i=0;i<34;i++){const x=i*10+(i%3)*3-4,sw=Math.round(Math.sin(t*1.5+i)*1),h=y+(i%4)*3;
+    R(x,h,1,180-h,'#5f6e22');R(x+1,h+6,3,1,'#6f7f2a');
+    R(x-2+sw,h-3,5,5,col);R(x+sw,h-1,1,1,'#5a3a10')}
+}
+/* grain */
+const grains=[0,1,2].map(()=>{const c=document.createElement('canvas');c.width=320;c.height=180;const x=c.getContext('2d'),im=x.createImageData(320,180);
+  for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=Math.random()<.5?40:0}x.putImageData(im,0,0);return c});
+
+/* ---------- content data ---------- */
+const MEM=[
+  {id:'carrel',t:'The library carrel where you sleep some nights',d:1,r:'"You hide among other people\'s words. So did I." He writes nothing down. He doesn\'t need to.'},
+  {id:'voice',t:"Your mother's voicemail you never deleted",d:1,r:'"You keep it so you never have to call her back. Thank you, Ms. Avila."'},
+  {id:'thesis',t:'The day your advisor said you didn\'t belong here',d:2,r:'He smiles for the first time. "And you believed him. Good. That\'s honest."'},
+  {id:'dock',t:'The dock, the morning before',d:2,u:1,r:'"Warm boards. Sunscreen. A smaller pair of feet beside yours." He closes his eyes as if he can smell it.'},
+  {id:'lake',t:'The lake. July. Your brother.',d:3,u:2,r:'You tell him all of it. The fight. The nap. The quiet. Vale doesn\'t move for a long time.\n"There it is," he says softly. "There it is."'}
+];
+const QS=[
+  {id:'q1',t:'Where is Theo?',need:1,a:['Theo is where he chose to be.','Eighty acres of sunflowers west of the Hill Country. They call it Chrysalis Farm.','You\'ll pass a town called Dry Larkspur on the way. Be polite to the family there. Don\'t ask about the meat.']},
+  {id:'q2',t:'What is a killswitch?',need:2,a:['Every person carries one moment that keeps the old self alive.','Find it. Confess it. Throw it.','What does throwing mean? Ah. That is a different question, and you have spent your coin.']},
+  {id:'q3',t:'Who leads the farm?',need:3,a:['Someone who has already thrown theirs.','You\'ll know them, Ms. Avila. Look for the one who casts no shadow.']}
+];
+const FORUM=[
+  {id:'w',t:'Welcome, larva (read first)',by:'mod_cremaster · pinned',p:['You are welcome here exactly as you are, which is unfinished.','New members are larvae. Committed members are pupae. Those who complete the change are imagos. Imagos don\'t post. They have flown.','Be gentle with each other.']},
+  {id:'k',t:'Has anyone actually thrown theirs?',by:'pale_instar · 214 replies',p:['Eight months looking for mine. I think it\'s my grandmother\'s kitchen. Is that silly?','> not silly. mine was a song. i can\'t remember it now. i feel lighter than i have in years','> the farm helps. you can\'t do it alone. nobody can.']},
+  {id:'t',t:'I think I found it',by:'theo_m · 23 days ago',p:['I know what mine is. I\'ve known for a while I think.','They said there\'s room at the farm this summer. I\'m going.','W, if you\'re reading this, and you are, don\'t look for me. I\'m fine. I\'m better than fine.']},
+  {id:'r',t:'Recipes from the long table',by:'junebug · 9 days ago',p:['Sunflower bread, peach preserves, and the Tenders\' smoked brisket, which you all keep asking about. The secret is patience and a family that has done it the same way for a hundred years.','Come hungry.']},
+  {id:'h',t:'Imago (hidden board)',by:'locked',lock:true}
+];
+
+/* ---------- scenes ---------- */
+const BFL={room:'P',hosp:'S',station:'Y',farm:'C',meadow:'H',bare:'E'};
+const SC={};
+SC.room={world:'night',name:'Wren\'s room',draw(t,tt){
+  R(0,0,320,180,'#0a1020');R(0,132,320,48,'#070b16');R(0,131,320,1,'#16203a');
+  R(22,30,44,40,'#16223c');R(24,32,40,36,'#0b1428');A(.25,()=>R(26,34,14,32,'#7ea0d6'));R(43,32,2,36,'#16223c');R(24,49,40,2,'#16223c');
+  R(50,60,12,4,'#1c2640');if(Math.sin(t*.7)>.6)R(60,61,1,1,'#c9a040');
+  R(96,56,26,76,'#0f182c');R(98,58,22,74,'#132038');R(116,96,2,2,'#3a4a6a');
+  if(S.f.invite&&!S.f.opened){R(102,129,10,3,'#e8e0cc');R(106,129,2,2,AMB)}
+  A(.11,()=>poly([176,86,206,86,246,132,128,132],'#bcd6ff'));
+  R(140,104,96,4,'#1a2540');R(144,108,3,24,'#141d33');R(229,108,3,24,'#141d33');
+  R(176,84,30,20,'#cfe2ff');R(178,86,26,16,'#e9f2ff');R(174,103,34,2,'#2a3654');
+  A(.5+Math.sin(t*2)*.4,()=>R(189,90,3,2,AMB));
+  R(180,95,18,1,'#9fb4d6');R(180,98,12,1,'#9fb4d6');
+  R(150,112,18,3,'#141d33');R(152,115,2,17,'#141d33');
+  fig(160,124,{back:true,tp:'#5d5246',bt:'#2a2f3c',hr:'#1c140f'});A(.6,()=>R(163,104,1,14,'#9fc0ff'));
+  R(146,101,7,3,'#22304e');if(!S.f.texts&&Math.floor(t*2)%2)R(148,101,2,1,'#9fc0ff');
+  [[250,24],[268,40],[290,28],[256,58],[282,62],[300,48]].forEach(([x,y],i)=>A(.55,()=>R(x,y,11,9,'#c8d2e6')));
+  g.strokeStyle='#8a2b2b';g.setLineDash([2,2]);g.beginPath();g.moveTo(255,28);g.lineTo(273,44);g.lineTo(295,32);g.lineTo(287,66);g.lineTo(261,62);g.stroke();g.setLineDash([]);
+  R(56,146,16,10,'#cfc7b0');R(59,149,4,3,'#5a5040');R(65,148,4,4,'#5a5040');
+  if(!S.bf.includes('P'))fly(276,46,t,.3);
+},spots:[
+  {n:'Laptop',x:172,y:80,w:38,h:26,go:openForum},
+  {n:'Phone',x:142,y:96,w:14,h:10,go:async()=>{S.f.texts=1;await say({w:'Theo',t:'u up?'},{w:'Theo',t:'i think i figured out what mine is'},{w:'Theo',t:'dont be weird about it ok'},'That was 23 days ago. Every message since then is yours, and none of them say Read.')}},
+  {n:'Window',x:20,y:28,w:48,h:44,go:()=>say('A car idles across the street with its lights off. It was there last night too.','The engine never stops.')},
+  {n:'Notebook',x:52,y:142,w:24,h:16,go:()=>say('Your field notebook. Interview notes, citations, and moths. Dozens of moths in the margins.','You don\'t remember drawing most of them.')},
+  {n:'Wall of printouts',x:244,y:20,w:72,h:54,go:()=>say('Screenshots of the Imago Society forum, red string, a map of Texas with nothing circled yet.','Your thesis, or what it\'s turning into.')},
+  {n:'Envelope',x:98,y:124,w:18,h:10,when:()=>S.f.invite&&!S.f.opened,go:async()=>{S.f.opened=1;await say('Heavy cream paper. A wax seal pressed with a butterfly.','Inside, in Theo\'s handwriting: "You were always going to come. Ask the man in the white room. He\'ll trade."','A second card gives a name: Augustine Vale, founder of the Imago Society. And an address: a state psychiatric hospital two hours north.')}},
+  {n:'Door',x:94,y:54,w:30,h:78,go:async()=>{
+    if(!S.f.opened)return say('Not yet. Theo is in there somewhere, in the forum. Start there.');
+    const c=await choose('Drive to the state hospital to see Augustine Vale?',[{t:'Go now',v:1},{t:'Stay a little longer',v:0}]);
+    if(c){await card('The white room','Wichita Falls State Hospital, visiting hours');go('hosp');await say('Fluorescent light. A glass partition. Behind it, a thin man in a pressed white shirt who doesn\'t blink when you sit.',{w:'Vale',t:'Ms. Avila. Theo said you would be prompt.'})}
+  }}
+]};
+SC.hosp={world:'hosp',name:'The state hospital',draw(t,tt){
+  R(0,0,320,112,'#56705d');R(0,112,320,20,'#b8ad8a');R(0,132,320,48,'#8f8770');
+  for(let x=0;x<320;x+=20)R(x,132,1,48,'#827a63');for(let y=140;y<180;y+=12)R(0,y,320,1,'#827a63');
+  const fl=Math.random()<.03?.3:1;A(fl,()=>R(110,6,100,4,'#f4f8f0'));A(.06*fl,()=>R(0,0,320,180,'#ffffff'));
+  R(150,36,160,2,'#3e5246');R(150,36,2,88,'#3e5246');A(.13,()=>R(152,38,158,84,'#d8f0e6'));
+  fig(232,120,{tp:'#e8e6df',bt:'#e8e6df',hr:'#c9c9c4',sk:'#d9c8b6'});
+  R(140,116,175,8,'#7b7460');R(140,124,175,8,'#6a6452');
+  R(266,103,10,13,'#9fb6aa');A(.5,()=>R(267,104,8,11,'#e2f0ea'));R(266,102,10,2,'#777');R(269,106,4,7,S.f.jarEmpty?'#e2f0ea':'#d8cfb6');
+  R(132,66,5,5,'#2c3a30');R(133,67,3,3,'#c03a2a');
+  fig(150,152,{tp:'#5d5246',bt:'#2a2f3c',hr:'#1c140f',back:true});
+  if(!S.bf.includes('S'))fly(215,13,t,1.1);
+},spots:[
+  {n:'Sit with Vale',x:218,y:88,w:30,h:30,go:session},
+  {n:'The jar',x:262,y:98,w:18,h:20,go:()=>say('A mason jar on his side of the glass. One cocoon inside, dry and pale, hanging from a twig.',{w:'Vale',t:'Almost ready. It\'s been almost ready for eleven years.'})},
+  {n:'Call button',x:128,y:62,w:14,h:14,go:()=>say('A red button for the orderly. Press it and the visit ends.','A switch that ends a conversation. You keep your hand away from it.')},
+  {n:'Leave',x:0,y:132,w:60,h:48,go:leaveHosp}
+]};
+SC.station={world:'day',name:'Dry Larkspur',draw(t,tt){
+  R(0,0,320,92,'#f6edc8');R(0,66,320,26,'#efe0a8');R(0,92,320,88,'#d9c27a');
+  R(256,38,2,54,'#7a4a2a');R(280,38,2,54,'#7a4a2a');R(246,16,40,22,'#a85a34');R(246,16,40,3,'#8b4a2b');
+  g.fillStyle='#f3e2b0';g.font='700 5px sans-serif';g.fillText('DRY LARKSPUR',249,30);
+  R(20,52,110,48,'#c9b48a');poly([14,54,136,54,124,44,26,44],'#8b4a2b');R(32,30,84,12,'#8b4a2b');
+  g.fillStyle='#f3e2b0';g.font='700 7px sans-serif';g.fillText('TENDER FUEL & MEAT',36,39);
+  R(96,66,16,34,'#4a2a1a');R(36,64,34,18,'#6c5d44');for(let i=0;i<4;i++)R(39+i*8,66,5,7,'#efe8da');
+  R(140,54,64,4,'#8b4a2b');R(144,58,2,42,'#6b3a20');R(198,58,2,42,'#6b3a20');R(164,78,8,22,'#b0402a');R(166,82,4,4,'#f3e2b0');
+  R(60,84,4,10,'#55606a');R(58,80,8,6,'#7a8a94');
+  R(220,104,28,14,'#5b6b3a');R(248,110,16,8,'#5b6b3a');R(224,98,14,8,'#4a5a30');R(258,104,2,8,'#333');R(225,116,6,6,'#222');R(252,116,6,6,'#222');
+  R(0,140,320,16,'#9b8a66');for(let x=(tt*6)%20-20;x<320;x+=20)R(x,147,10,1,'#efe3b4');
+  R(28,126,40,10,'#6a7a8c');R(34,120,26,7,'#7d8ea0');R(30,134,7,4,'#222');R(58,S.f.tire?134:136,7,S.f.tire?4:2,'#222');
+  fig(90,102,{tp:'#e8dcc0',bt:'#4a3a2a',hr:'#e6e2d6',sk:'#c08a64'});R(86,88,8,4,'#b04a3a');
+  fig(180,104,{tp:'#8a6a44',bt:'#4a3a2a',hr:'#6a4a2a',sk:'#c08a64'});
+  fig(214,124,{tp:'#5a4030',bt:'#3a2e22',hr:'#3a2a1a',sk:'#b07a54'});
+  if(!S.bf.includes('Y'))fly(279,24,t,2);
+  A(.07,()=>R(0,60+Math.sin(tt*3)*2,320,3,'#fff'));
+},spots:[
+  {n:'Papa Tender',x:82,y:72,w:16,h:32,go:papa},
+  {n:'Dell Tender',x:172,y:76,w:16,h:30,go:dell},
+  {n:'Hollis and the tow truck',x:206,y:94,w:60,h:32,go:()=>say({w:'Hollis',t:'Road only goes one way past here, miss.'},{w:'Hollis',t:'Folks who go up to that farm, they don\'t tend to need a tow back.'},'He hasn\'t blinked since you got out of the car. It\'s the same truck that idled outside your window.')},
+  {n:'Butcher shop window',x:34,y:62,w:38,h:22,go:()=>say('White paper parcels stacked to the ceiling, tied with string. A town of nobody, and a shop this full.','The labels aren\'t cuts of meat. They\'re dates.')},
+  {n:'Payphone',x:56,y:78,w:12,h:18,go:async()=>{if(S.f.cantu1)return say('The receiver is hot enough to burn.');S.f.cantu1=1;await say({w:'Cantu',t:'Deputy Cantu. You made it to Larkspur? Good.'},{w:'Cantu',t:'Listen. The farm has no phone and no signal. If you find a working line out there, use it. I\'ll come for you, but I can\'t go in blind.'})}},
+  {n:'Your car',x:24,y:116,w:46,h:24,go:async()=>{
+    if(!S.f.tire)return say('The back tire is shredded. Forty miles from anywhere, and the only building in sight is the Tenders\' station.');
+    await say('You drive west until the road turns to caliche and then to two ruts.','At sunset, a white gate. Sunflowers to the horizon. Someone is already waiting.');
+    go('farm');S.day=1;
+    await say({w:'Junebug',t:'Oh, honey. You made it. We set a place for you.'},'A woman in a sun hat and white linen. Her smile doesn\'t move, not even when she talks.',{w:'Junebug',t:'You\'ll be a larva with us for a few days. Nobody here will ever ask you for more than you want to give.'});
+    await morning();
+  }}
+]};
+SC.farm={world:'day',name:'Chrysalis Farm',draw(t,tt){
+  R(0,0,320,72,'#fbf3d6');R(0,72,320,18,'#e9c95a');for(let x=0;x<320;x+=4)R(x,70+(x%8?1:0),2,2,'#d9a828');R(0,90,320,90,'#e6d9a8');
+  poly([36,42,75,24,114,42],'#d8d2c4');R(40,42,70,48,'#f4f1e8');R(50,52,10,12,'#8c8678');R(88,52,10,12,'#8c8678');R(66,66,14,24,'#b8b0a0');poly([98,90,114,90,112,86,100,86],'#6b5a3a');
+  poly([212,44,249,26,286,44],'#9a8a70');R(214,44,70,46,'#b8a68a');R(240,62,18,28,'#7a6a52');R(246,48,6,6,'#5a4a3a');
+  for(let i=0;i<3;i++){const x=294+i*9;R(x,52,1,30,'#7a5a3a');R(x+3,56,3,9,'#efe8d8')}
+  R(118,110,84,4,'#efe9da');R(122,114,2,12,'#bfb5a0');R(196,114,2,12,'#bfb5a0');
+  [128,144,176,192].forEach((x,i)=>fig(x,120,{tp:'#f6f3ea',bt:'#e8e2d4',dress:true,sk:['#c99a74','#e0c0a0','#a8764e','#d8b090'][i],hr:['#5a3a1a','#d8c080','#1a1210','#8a5a2a'][i],smile:true,crown:S.day>=2}));
+  R(30,126,36,12,'#7c8a8a');R(32,128,32,7,'#a9c7c4');
+  fig(158,104,{tp:'#f6f3ea',dress:true,hat:'#efe4c4',sk:'#d9b08a',hr:'#a8783a',smile:true});
+  fig(232,130,{tp:'#f6f3ea',dress:true,sk:'#c08a64',hr:'#3a2a1a',smile:true});
+  fig(96,146,S.f.caught?{tp:'#f6f3ea',dress:true,hr:'#1c140f'}:{tp:'#5d5246',bt:'#2a2f3c',hr:'#1c140f'});
+  if(!S.bf.includes('C'))fly(62,125,t,.9);
+  flowers(158,tt);
+},spots:[
+  {n:'Theo',x:224,y:100,w:18,h:32,go:theo},
+  {n:'Mother Junebug',x:148,y:72,w:20,h:34,act:1,label:'Share your grief with Junebug',go:junebug},
+  {n:'The long table',x:116,y:98,w:90,h:28,act:1,label:'Eat at the long table',go:table},
+  {n:'The barn',x:212,y:28,w:74,h:62,act:1,label:'Search the barn',go:barn},
+  {n:'The cellar door',x:94,y:82,w:22,h:10,act:1,label:'Slip into the cellar',when:()=>S.f.notes,go:cellar},
+  {n:'The farmhouse',x:38,y:24,w:56,h:66,go:()=>say('White clapboard, freshly painted. The front door is never locked.','The cellar door beside it has a new padlock. Someone left the key hanging on a nail beside it, as if locks were only a suggestion here.')},
+  {n:'The stock tank',x:28,y:124,w:40,h:16,go:()=>{S.und=Math.min(5,S.und);return say('Green water, warm on top and cold underneath. You keep finding yourself standing next to it.','You don\'t look at the bottom. You know there\'s nothing there. You don\'t look anyway.')}},
+  {n:'The far meadow',x:290,y:48,w:30,h:36,go:()=>say('Cedar frames along the horizon. Things hang from them, pale and long, the size of people.',{w:'Junebug',t:'(from behind you) Not yet, honey. That\'s for the Eclosion.'})}
+]};
+SC.meadow={world:'dusk',name:'The cocoon meadow',draw(t,tt){
+  R(0,0,320,90,'#fbe6b8');R(0,60,320,30,'#f6cf86');R(0,90,320,90,'#e3cf96');
+  A(.5,()=>R(250,30,24,24,'#fff2cc'));
+  for(let i=0;i<6;i++){const x=12+i*52;R(x,52,2,82,'#7a5a3a');R(x+32,52,2,82,'#7a5a3a');R(x,52,34,3,'#6a4a2a');
+    const theo=i===2;R(x+12,58,10,46,'#ece6d6');R(x+13,60,2,42,'#d8d0bc');R(x+16,55,2,4,'#cfc6b2');
+    if(theo){R(x+14,64,6,6,'#c08a64');R(x+15,66,1,1,'#2a2220');R(x+18,66,1,1,'#2a2220');R(x+15,68,4,1,'#8a4a3a')}}
+  for(let i=0;i<12;i++)fig(20+i*26,150+(i%2)*6,{tp:'#f6f3ea',dress:true,back:true,crown:true,hr:['#5a3a1a','#d8c080','#1a1210'][i%3]});
+  fig(150,170,S.f.caught?{tp:'#f6f3ea',dress:true,hr:'#1c140f',back:true}:{tp:'#5d5246',bt:'#2a2f3c',hr:'#1c140f',back:true});
+  fig(70,124,{tp:'#f6f3ea',dress:true,hat:'#efe4c4',sk:'#d9b08a',hr:'#a8783a',smile:true,crown:true});
+  if(!S.bf.includes('H'))fly(235,57,t,.4);
+  flowers(166,tt);
+},spots:[
+  {n:'Theo\'s cocoon',x:116,y:54,w:30,h:52,go:theoCocoon},
+  {n:'Mother Junebug',x:60,y:94,w:20,h:32,go:junebug3},
+  {n:'The farmhouse',x:280,y:120,w:40,h:40,label:'Go into the farmhouse',go:async()=>{if(!S.f.jb3)return say('Junebug is watching you. She wants to say something first.');go('bare');await leaderIntro()}}
+]};
+SC.bare={world:'bare',name:'The bare room',draw(t,tt){
+  R(0,0,320,180,'#08080a');R(0,150,320,30,'#0e0e10');
+  const on=!S.f.dark;
+  if(on){A(.16,()=>poly([140,92,180,92,250,180,70,180],'#f0c06a'));R(138,38,44,56,'#3a2a10');R(140,40,40,52,AMB);
+    for(let i=0;i<4;i++){R(144+i*10,46+(i%2)*10,7,7,'#5a3a10');R(146+i*10,52+(i%2)*10,2,30,'#3a2408')}}
+  else{R(138,38,44,56,'#16161a');R(140,40,40,52,'#0b0b0e')}
+  R(186,70,3,5,'#2a2a2e');R(187,71,1,2,on?'#c9a040':'#555');
+  if(S.f.reveal){R(158,92,2,58,'#3a2a1a');R(150,96,18,2,'#3a2a1a');R(151,98,16,36,'#1e1e22');R(168,140,10,6,'#222');R(170,142,2,2,'#c03a2a')}
+  else if(on){[[1,0],[-1,0],[0,-1]].forEach(([dx,dy])=>fig(160+dx,150+dy,{s:2.4,one:'#f0c06a'}));fig(160,150,{s:2.4,one:'#050506'})}
+  fig(262,176,S.f.caught?{tp:'#f6f3ea',dress:true,hr:'#1c140f',back:true}:{tp:'#5d5246',bt:'#2a2f3c',hr:'#1c140f',back:true});
+  if(on)A(.5,()=>poly([259,176,266,176,300,180,292,180],'#000'));
+  if(!S.bf.includes('E')&&on)fly(176,95,t,1.7);
+},spots:[
+  {n:'The Leader',x:140,y:86,w:40,h:66,when:()=>!S.f.reveal,go:leaderChoice},
+  {n:'The floor',x:60,y:150,w:180,h:30,when:()=>!S.f.reveal,go:async()=>{S.f.floor=1;await say('Lamplight spills across the floorboards toward you. Your own shadow stretches long behind you.','The figure stands right in front of the lamp.','It casts no shadow at all.');if(S.ans.includes('q3'))await say({w:'Wren',t:'(Look for the one who casts no shadow.)'})}},
+  {n:'The window lamp',x:136,y:36,w:56,h:60,go:lampSpot},
+  {n:'The cassette player',x:164,y:136,w:18,h:14,when:()=>S.f.reveal,go:()=>say('A cheap cassette player on a loop. The red light is on.','The voice on the tape sounds like Vale. Then like Junebug. For one second, near the end of the loop, it sounds like you.')}
+]};
+for(const k in BFL){const L=BFL[k],pos={room:[276,46],hosp:[215,13],station:[279,24],farm:[62,125],meadow:[235,57],bare:[176,95]}[k];
+  SC[k].spots.push({bf:L,x:pos[0]-7,y:pos[1]-8,w:15,h:14,when:()=>!S.bf.includes(L)&&!(k==='bare'&&S.f.dark),go:()=>findBf(L)})}
+
+/* ---------- actions ---------- */
+async function findBf(L){S.bf.push(L);chime();
+  await say('An amber butterfly, moving faster than anything else in the world. It lands on your fingertip, then lifts off and is gone.',`Where it rested, a letter is scratched into the surface: ${L}.`,`(${S.bf.length} of 6 found)`)}
+
+async function session(){
+  if(S.ans.length===3)return say({w:'Vale',t:'We\'re square, Ms. Avila. Go and see the sunflowers.'});
+  await say({w:'Vale',t:'Quid pro quo. One true thing for one true thing.'},{w:'Vale',t:'The deeper the memory, the more I can afford to tell you. I can always tell when you\'re lying.'});
+  for(;;){
+    const qs=QS.filter(q=>!S.ans.includes(q.id));if(!qs.length)break;
+    const q=await choose('What do you ask him?',[...qs.map(q=>({t:q.t,v:q,n:'Needs a memory of depth '+'●'.repeat(q.need)})),{t:'End the session',v:0}]);
+    if(!q)break;
+    const hand=MEM.filter(m=>!S.mem.includes(m.id));
+    const m=await choose(`"${q.t}" What do you give him in return?`,[...hand.map(m=>({t:m.t,v:m,n:'Depth '+'●'.repeat(m.d)+(m.d<q.need?' (not deep enough, he will keep it anyway)':'')})),{t:'Make something up',v:'lie'},{t:'Ask something else',v:0}]);
+    if(!m)continue;
+    if(m==='lie'){await say({w:'Vale',t:'No. That one wasn\'t yours.'},'He waits. The fluorescent tube buzzes.',{w:'Vale',t:'I\'ll forgive it once. Lies are what larvae eat.'});continue}
+    S.mem.push(m.id);S.und=Math.min(5,S.und+(m.u||0));hud();
+    await say({w:'Vale',t:m.r});
+    if(m.d<q.need){await say({w:'Vale',t:'True. Thank you. But that isn\'t worth what you asked.'});continue}
+    S.ans.push(q.id);hud();
+    await say(...q.a.map(t=>({w:'Vale',t})));
+    if(q.id==='q1')await say({w:'Wren',t:'(Chrysalis Farm. That\'s enough to go on. You could leave now, or keep trading.)'});
+  }
+  if(S.ans.includes('q1'))return leaveHosp();
+  await say({w:'Vale',t:'Come back when you\'re ready to pay.'});
+}
+async function leaveHosp(){
+  if(!S.ans.includes('q1'))return say('You came for Theo. You can\'t leave without knowing where he is.');
+  const c=await choose('Leave the hospital?',[{t:'Leave',v:1},{t:'Stay and trade more',v:0}]);if(!c)return;
+  await say('In the parking lot your phone buzzes. An unknown number with a county area code.',{w:'Cantu',t:'Ms. Avila? Deputy Rosa Cantu, Kimble County. You filed a report on a Theo Marsh.'},{w:'Cantu',t:'His car turned up on a ranch road outside Dry Larkspur. Keys in it. Nobody in it.'},{w:'Cantu',t:'I\'ve got a box of files like his. Every one of them ends at that farm. If you\'re going out there, and I can hear that you are, call me from Larkspur.'});
+  S.act=2;await card('II. Pupa','The road and the farm');go('station');
+  await say('Six hours west. The radio loses every station except gospel.','Then a bang, a lurch, the smell of hot rubber. Your back tire is gone.','You coast into a filling station under a rusted water tower. Three men watch you arrive like they were expecting you.');
+}
+async function papa(){
+  if(!S.f.tire){S.f.tire=1;await say({w:'Papa Tender',t:'Well. Look at you. Headed up to the farm, I expect.'},'An old radio behind him plays a hymn about being washed clean in the river.',{w:'Papa Tender',t:'Hollis, Dell. Get this young lady\'s tire.'},'They change it in four minutes. They don\'t let you pay.',{w:'Papa Tender',t:'Our family was on this land before the farm, and we\'ll be here after. You tell June the Tenders said hello.'});return}
+  await say({w:'Papa Tender',t:'Car\'s ready, darlin\'. Sun\'s going down. You don\'t want to be on that road after dark.'},'The radio has moved on to a hymn about wings.');
+}
+async function dell(){
+  if(S.f.dell)return say('Dell won\'t look at you now. His brother is watching.');
+  const c=await choose('Dell is wiping down the pump. He looks younger than he is.',[{t:'Thank him for the tire',v:'k'},{t:'Ask him about Theo',v:'t'}]);
+  if(c==='t'){S.f.dell=1;return say({w:'Dell',t:'Don\'t know any Theo.'},'Hollis clears his throat from across the lot. Dell goes back to the pump.')}
+  S.f.dell=1;S.f.barnPhone=1;
+  await say({w:'Dell',t:'...Nobody says thank you out here.'},'He checks that Hollis isn\'t looking.',{w:'Dell',t:'At the farm, the barn loft. There\'s a phone line Daddy never cut. It still works.'},{w:'Dell',t:'And at the long table? Eat the bread. Just the bread.'});
+}
+/* farm days */
+const RIT=[
+  {t:'Morning. Everyone stands facing east and hums one long note until no one can tell whose voice is whose.',join:['Forty voices. After a while you can\'t find yours, and it doesn\'t frighten you as much as it should.'],b:1,u:0,s:1},
+  {t:'Morning. The washing. Members kneel at the stock tank and pour water over each other\'s feet.',join:['Cold water over your ankles. You think of the lake, and once you start you can\'t stop.'],b:1,u:1,s:1},
+  {t:'Morning. The naming. Each larva says aloud the thing they are ready to lose.',join:['You hear yourself say it. "My brother."','Forty people answer "Thank you" at the same moment.'],b:2,u:1,s:2}
+];
+async function morning(){
+  S.phase='morning';hud();await card(`Day ${S.day}`,'Chrysalis Farm');
+  const r=RIT[S.day-1];
+  const c=await choose(r.t,[{t:'Join in',v:1},{t:S.day===3?'Stay silent':'Hang back and watch',v:0}]);
+  if(c){S.bel+=r.b;S.und=Math.min(5,S.und+r.u);await say(...r.join)}
+  else{S.sus+=r.s;await say('Nobody says anything. Junebug\'s smile doesn\'t move.',{w:'Junebug',t:'Tomorrow, then, honey.'})}
+  S.phase='afternoon';hud();
+  await say('The afternoon is yours. You have time for one real thing before supper. Talking and looking around are free.');
+}
+async function spend(fn){
+  if(S.phase!=='afternoon')return say('Not now.');
+  await fn();S.phase='evening';hud();await evening();
+}
+async function evening(){
+  const s=S.sus;
+  await say(s>=4?'When you get back to your cot, someone has folded your clothes. You hadn\'t left them unfolded.':S.bel>=4?'At supper someone braids sunflowers into your hair. You let them.':'Supper. Singing. The sun takes forever to go down.');
+  if(s>=6){S.f.caught=1;await say('That night Junebug sits on the edge of your cot and strokes your hair.',{w:'Junebug',t:'Nobody here will ever raise their voice at you. We wouldn\'t.'},{w:'Junebug',t:'We\'d just like you to begin a little early.'},'In the morning your cardigan is gone. There\'s white linen folded where it was.');return act3()}
+  if(S.day>=3)return act3();
+  S.day++;await morning();
+}
+async function theo(){
+  const L=[
+    [{w:'Theo',t:'W! You came. Of course you came.'},'He\'s tanned and calm and twenty pounds heavier than the last time you saw him. He looks well. That\'s the worst part.',{w:'Theo',t:'I\'m not coming back. I know you have to ask, so ask, and then let\'s just have a nice summer.'}],
+    [{w:'Theo',t:'Mine was my dad\'s voice. The way he said my name when I disappointed him.'},{w:'Theo',t:'I threw it. I can\'t hear it anymore, W. I can\'t remember how it sounded.'},'He says this like it\'s good news.'],
+    [{w:'Theo',t:'They\'re sealing me on the first day of the Eclosion. I asked to go first.'},{w:'Theo',t:'Will you stay for it? I want someone from before to see.'}]
+  ][S.day-1];
+  await say(...L);
+}
+function junebug(){return spend(async()=>{S.bel+=2;S.und=Math.min(5,S.und+1);S.sus=Math.max(0,S.sus-1);
+  await say({w:'Junebug',t:'Sit with me, honey. Tell me about the water.'},'You didn\'t tell her about the water. You don\'t ask how she knows.','You tell her anyway. She holds both your hands and cries with you, and it feels exactly like being forgiven.',{w:'Junebug',t:'There. You\'re lighter already.'})})}
+function table(){return spend(async()=>{
+  await say('The long table is set for an early supper: sunflower bread, peach preserves, and a platter of smoked meat from the Tenders.');
+  const c=await choose(S.f.barnPhone?'Dell said: just the bread.':'Everyone is watching you fill your plate, kindly.',[{t:'Eat what they serve you',v:1},{t:'Eat only the bread',v:0}]);
+  if(c){S.bel+=2;await say('It\'s tender, and sweet, and you don\'t ask. Everyone smiles at you a little more after that.')}
+  else{S.sus+=1;await say('You take bread and say you don\'t eat meat. Junebug says "Of course, honey," and the woman beside you quietly moves the platter out of your reach.')}
+})}
+function barn(){return spend(async()=>{
+  if(!S.f.notes){S.f.notes=1;S.sus+=2;
+    await say('Hay, heat, a hundred hanging bundles of drying sunflowers. In a feed bin, a stack of composition notebooks.','Lists of names, most of them crossed out. Beside each crossed-out name, a date and one word: flown.','On the last page, a diagram of the butterfly life cycle with a new name penciled in at the pupa stage.','It\'s yours.')}
+  else await say('You search the rest of the barn. Feed sacks, rope, a sharpened hay knife you decide not to touch.');
+  if(S.f.barnPhone&&!S.f.cantu2){
+    const c=await choose('A ladder to the loft. Dell said there\'s a phone up there.',[{t:'Climb up and call Cantu',v:1},{t:'Too risky. Leave it.',v:0}]);
+    if(c){S.f.cantu2=1;S.sus+=1;await say('A rotary phone under a tarp. A dial tone, unbelievably.',{w:'Cantu',t:'Wren. Thank God.'},{w:'Cantu',t:'Listen to me. The morning their festival starts, I\'ll be at the gate at first light. If you\'re not there, I\'m coming in after you.'})}
+  }
+})}
+function cellar(){return spend(async()=>{S.f.cellar=1;S.sus+=3;
+  await say('The key is where you saw it. The cellar is cold, colder than anything should be in July. A compressor hums.','Rows of hooks. Long bundles wrapped tight in white linen, tied like cocoons, each with a paper tag.','You recognize the handwriting on the tags. It\'s the same as the butcher shop\'s labels.','You don\'t open any of them. You don\'t need to.','At the end of the row, an empty hook. Its tag is already filled in, the ink still a little wet.');
+  await say('You are back in the sunlight before you remember climbing the stairs. Mother Junebug is on the porch, shelling peas. She doesn\'t look up.')})}
+async function act3(){
+  S.act=3;S.phase='';await card('III. Imago','The Eclosion');go('meadow');
+  await say('The nine days of the Eclosion pass like one long noon. Every ritual is bigger and brighter than the last.','On the first day they sealed Theo into silk. He was smiling the whole time.',S.f.caught?'You\'ve been wearing linen for days. You can\'t remember deciding to.':'You\'re still in your own clothes. People have stopped mentioning it, which feels worse.');
+  if(S.f.cantu2)await say('Somewhere past the gate, a car has been parked since dawn.');
+}
+async function theoCocoon(){
+  if(S.f.triedTheo)return say('He\'s humming the morning note. You can\'t tell if he can hear you.');
+  const c=await choose('Theo\'s face shows through a gap in the silk. His eyes are open.',[{t:'Tear the silk open and pull him out',v:1},{t:'Just talk to him',v:0}]);
+  S.f.triedTheo=1;
+  if(c)return say('You dig your fingers into the silk. It\'s stronger than rope.',{w:'Theo',t:'W. Stop. Please.'},{w:'Theo',t:'I\'m almost ready.'},'Two of the singers take your wrists, gently, and lead you back to your place. Nobody raises their voice.');
+  await say({w:'Wren',t:'Theo. Your car is still on the ranch road. We can go.'},{w:'Theo',t:'I don\'t have a car, W. I don\'t think I ever had a car.'},{w:'Theo',t:'Go inside. They\'re waiting for you.'});
+}
+async function junebug3(){
+  S.f.jb3=1;
+  await say({w:'Junebug',t:'Today\'s the last day, honey. Today the imagos fly.'},{w:'Junebug',t:'Your killswitch was chosen before you came here. Augustine chose it the day you sat down at his glass.'},{w:'Junebug',t:'The lake. You\'ve been carrying that boy for years. Wouldn\'t it be nice to put him down?'});
+  if(S.ans.includes('q2'))await say({w:'Wren',t:'(Find it. Confess it. Throw it. Vale never said what throwing means.)'});
+  await say({w:'Junebug',t:'Go on into the house. Someone wants to meet you.'});
+}
+async function leaderIntro(){
+  await say('A bare room. One window, lit amber from inside. Sunflowers press against the glass, though it\'s midnight now.','A figure stands against the light. You can\'t see a face. You\'re not sure there is one.',{w:'The Leader',t:'Every cocoon is a killswitch, Wren.'},{w:'The Leader',t:'You came here to find out what we do to people. Now you know. We let them stop carrying what they can\'t carry.'},{w:'The Leader',t:'Take your time. Nobody here will rush you.'});
+}
+async function leaderChoice(){
+  const o=[{t:'Throw it. Let your brother go.',v:'emerge'},{t:'Run for the road.',v:'run'}];
+  if(S.f.floor)o.push({t:'Walk around the figure.',v:'around'});
+  const c=await choose(S.und>=4?'The Leader waits. Part of you has already decided, and you can feel it.':'The Leader waits.',o);
+  if(c==='emerge')return ending('emerge');
+  if(c==='run')return ending(S.f.cantu2?'flown':'diapause');
+  if(c==='around'){S.f.reveal=1;await say('You take one step to the side, and then another.','There is no one there. A linen coat on a cedar frame, posed like shoulders. A cassette player at its feet, on a loop.','Whoever the Leader is, it\'s whoever stands in the light.','The switch for the window lamp is right there on the wall.')}
+}
+async function lampSpot(){
+  if(!S.f.reveal)return say('The only light in the room. A switch on the wall beside it, the old two-button kind.','The figure is standing between you and it.');
+  const c=await choose('Your hand is on the switch.',[{t:'Switch off the lamp',v:1},{t:'Not yet',v:0}]);
+  if(c){S.f.dark=1;return ending('killswitch')}
+}
+
+/* ---------- endings ---------- */
+const ENDS={
+  emerge:['Imago','You say it once more, quietly, to no one. "My brother."\nAnd then you put him down.\n\nIt doesn\'t hurt. That\'s the strange part. Afterward you can\'t remember what his voice sounded like, or why you were ever sad.\n\nMonths later, in a box of files in Kimble County, Deputy Cantu adds one more folder. The photo inside shows a woman in white linen, tanned and calm, smiling a smile that never moves.'],
+  flown:['Flown','You run. Sunflowers whip your arms. Behind you nobody shouts, because nobody here ever raises their voice.\n\nThe gate. A county cruiser idling in the grey light, and Rosa Cantu in mirrored sunglasses holding the passenger door open.\n\nYou don\'t look back. Somewhere past Dry Larkspur you open your fist and find a butterfly charm in your palm, warm, amber, and you don\'t remember taking it.'],
+  diapause:['Diapause','You run. The road is right where it should be, and then there\'s only road, white in the moonlight, for miles.\n\nHeadlights behind you. A tow truck, pulling over, slow and polite.\n\nYou wake up in your own room. Laptop glow. Cold blue. Your car is in the lot outside, with a new back tire.\n\nOn the screen, the Imago forum is open to a new post. The username is wren_a. It says: I know what mine is.'],
+  killswitch:['Killswitch','Click.\n\nThe amber window goes dark, and so does every window on the farm, one after another, all the way down to the meadow.\n\nFor the first time since you arrived, the singing stops. In the dark you hear someone crying, really crying, like a person and not like a ritual.\n\nYou walk out through the sunflowers. Behind you, other footsteps in the dark. You don\'t know how many. You don\'t know if they\'re following you or leaving.\n\nYou find a butterfly charm in your hand you don\'t remember taking.']
+};
+function ending(k){
+  S.ending=k;S.f.jarEmpty=1;save();const [h,t]=ENDS[k];
+  const lt='PSYCHE'.split('').map(c=>S.bf.includes(c)?c:'_').join(' ');
+  const all=S.bf.length===6;
+  const el=$('end');el.innerHTML=`<h2></h2><div class="et"></div><div class="et" style="color:#9a9ea6">Two hundred miles away, in a white room at the state hospital, an orderly finds Augustine Vale's mason jar empty. The twig is still there. The cocoon is open.</div><div class="letters">${lt}</div><small>${all?'All six butterflies found: PSYCHE, the Greek word for both soul and butterfly. It opens the hidden board on the Imago forum in a new game.':`Amber butterflies found: ${S.bf.length} of 6. Each one hides a letter.`}</small><small>Endings: Imago, Flown, Diapause and Killswitch.</small><div><button class="big" id="again">Play again</button></div>`;
+  el.querySelector('h2').textContent=h;el.querySelector('.et').textContent=t;
+  el.hidden=false;$('again').onclick=()=>{const keep=all;S=fresh();if(keep)S.f.psyche=1;el.hidden=true;start(true)};
+  try{localStorage.setItem(KEY+'-psyche',all?'1':(localStorage.getItem(KEY+'-psyche')||''))}catch(e){}
+}
+
+/* ---------- forum ---------- */
+function openForum(){
+  return new Promise(res=>{
+    const fo=$('forum');fo.hidden=false;busy=true;
+    const list=()=>{$('fl').innerHTML='<h3><span></span>Imago Society</h3>'+FORUM.map(p=>`<button data-id="${p.id}" class="${S.read.includes(p.id)?'rd':''}">${p.lock?'🔒 ':''}${p.t}</button>`).join('');
+      $('fl').querySelectorAll('button').forEach(b=>b.onclick=()=>show(b.dataset.id))};
+    const show=id=>{const p=FORUM.find(x=>x.id===id),fb=$('fb');
+      if(p.lock){fb.innerHTML=`<h4>Imago</h4><div class="by">This board is hidden. Enter the word.</div><p><input id="pw" autocomplete="off" aria-label="Password"> <button class="tb" id="pwb">Enter</button></p><p id="pwm" class="by"></p>`;
+        $('pwb').onclick=()=>{const v=$('pw').value.trim().toUpperCase();
+          let unlocked=false;try{unlocked=localStorage.getItem(KEY+'-psyche')==='1'}catch(e){}
+          $('pwm').textContent=v==='PSYCHE'&&(unlocked||S.f.psyche)?'The board opens. One post, no username: "You found every one of them. She did too. The window is dark now. Thank you." — imago':v?'Nothing happens. The cursor blinks.':''};return}
+      if(!S.read.includes(id))S.read.push(id);
+      fb.innerHTML=`<h4></h4><div class="by"></div>`+p.p.map(()=>'<p></p>').join('');
+      fb.querySelector('h4').textContent=p.t;fb.querySelector('.by').textContent=p.by;fb.querySelectorAll('p').forEach((e,i)=>e.textContent=p.p[i]);
+      list();
+    };
+    list();$('fb').innerHTML='<p style="color:#7d8aa5">Choose a thread.</p>';
+    $('fx').onclick=async()=>{fo.hidden=true;busy=false;
+      if(S.read.includes('t')&&S.read.length>=2&&!S.f.invite){S.f.invite=1;
+        await run(()=>say('You close the laptop. The room goes dark except for the phone.','Then a sound from the door: paper sliding across the floor.','By the time you open it, the hallway is empty.'))}
+      else if(!S.read.includes('t'))await run(()=>say('Theo posted here. Somewhere in there is his username.'));
+      res()};
+  });
+}
+
+/* ---------- dialogue engine ---------- */
+const dlg=$('dlg');let adv=null,typing=null;
+const COL={Vale:'#cfe6d4',Junebug:'#f0d27a',Theo:'#e9e6df',Cantu:'#b8c4d0',Wren:'#9fc0ff','The Leader':AMB,'Papa Tender':'#d8a070',Hollis:'#d08a5a',Dell:'#d8a070'};
+function line(l){
+  if(typeof l==='string')l={t:l};
+  return new Promise(res=>{
+    dlg.hidden=false;$('who').textContent=l.w||'';$('who').style.color=COL[l.w]||'#9a9ea6';$('opts').innerHTML='';$('more').textContent='▸';
+    const T=$('txt');let i=0;const full=l.t;T.textContent='';
+    const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    clearInterval(typing);
+    if(rm)T.textContent=full;else typing=setInterval(()=>{i+=2;T.textContent=full.slice(0,i);if(i>=full.length)clearInterval(typing)},16);
+    adv=()=>{if(T.textContent.length<full.length){clearInterval(typing);T.textContent=full;return}adv=null;res()};
+  });
+}
+async function say(...ls){for(const l of ls)await line(l)}
+function choose(prompt,opts){
+  return new Promise(res=>{
+    dlg.hidden=false;clearInterval(typing);$('who').textContent='';$('txt').textContent=prompt;$('more').textContent='';adv=null;
+    const o=$('opts');o.innerHTML='';
+    opts.forEach(op=>{const b=document.createElement('button');b.textContent=op.t;if(op.n){const s=document.createElement('small');s.textContent=op.n;b.appendChild(s)}
+      b.onclick=e=>{e.stopPropagation();o.innerHTML='';res(op.v)};o.appendChild(b)});
+    o.querySelector('button')?.focus({preventScroll:true});
+  });
+}
+dlg.onclick=()=>adv&&adv();
+addEventListener('keydown',e=>{if(!$('forum').hidden)return;if((e.key===' '||e.key==='Enter')&&adv){if(document.activeElement?.tagName==='BUTTON'&&!dlg.contains(document.activeElement))return;e.preventDefault();adv()}});
+async function run(fn){
+  if(busy)return;busy=true;$('chips').innerHTML='';
+  try{await fn()}finally{busy=false;dlg.hidden=true;hud();chips();save()}
+}
+function card(t,s){return new Promise(res=>{const c=$('card');$('cardT').textContent=t;$('cardS').textContent=s;c.hidden=false;
+  const done=()=>{c.hidden=true;c.onclick=null;clearTimeout(tm);res()};const tm=setTimeout(done,2600);c.onclick=done})}
+function go(k){S.scene=k;world(SC[k].world);hud();save()}
+
+/* ---------- HUD & chips ---------- */
+const meter=(v,n,c)=>`<span class="meter ${c}">${Array.from({length:n},(_,i)=>`<i class="${i<v?'on':''}"></i>`).join('')}</span>`;
+function hud(){
+  const sc=SC[S.scene];let h=`<span><b>${['','I. Larva','II. Pupa','III. Imago'][S.act]}</b> · ${sc.name}${S.scene==='farm'?` · Day ${S.day}${S.phase?', '+S.phase:''}`:''}</span>`;
+  h+=`<span title="How close you are to your killswitch">Undertow${meter(S.und,5,'u')}</span>`;
+  if(S.act>=2)h+=`<span title="How much the farm feels like home">Belonging${meter(Math.min(S.bel,8),8,'b')}</span><span title="At 6, the farm stops waiting">Suspicion${meter(Math.min(S.sus,8),8,'s')}</span>`;
+  h+=`<span>Butterflies <b>${S.bf.length}/6</b></span>`;
+  $('hud').innerHTML=h;
+}
+function vis(){return SC[S.scene].spots.filter(s=>!s.when||s.when())}
+function chips(){
+  const el=$('chips');el.innerHTML='';if(busy||S.ending)return;
+  vis().filter(s=>!s.bf).forEach(s=>{
+    const b=document.createElement('button');const costly=s.act&&S.scene==='farm';
+    b.className='chip'+(costly&&S.phase==='afternoon'?' act':'');
+    b.textContent=costly?(s.label||s.n):(s.label||s.n);
+    if(costly){const m=document.createElement('small');m.textContent='uses the afternoon';b.appendChild(m)}
+    b.onclick=()=>use(s);el.appendChild(b)});
+}
+function use(s){run(()=>s.act&&S.scene==='farm'?s.go():s.go())}
+function at(e){const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*320,y=(e.clientY-r.top)/r.height*180;
+  const v=vis();for(let i=v.length-1;i>=0;i--){const s=v[i];if(x>=s.x&&x<=s.x+s.w&&y>=s.y&&y<=s.y+s.h)return s}return null}
+cv.onpointermove=e=>{if(busy){$('hint').textContent='';return}const s=at(e);cv.style.cursor=s?'pointer':'default';$('hint').textContent=s&&!s.bf?(s.label||s.n):''};
+cv.onpointerleave=()=>$('hint').textContent='';
+cv.onclick=e=>{if(busy){adv&&adv();return}const s=at(e);if(s){$('hint').textContent='';use(s)}};
+
+/* farm spot wrappers so action spots cost the afternoon */
+SC.farm.spots.forEach(s=>{if(s.act){const f=s.go;s.go=()=>S.phase==='afternoon'?f():say(S.phase==='morning'?'The morning ritual comes first.':'Not now. Evening is for singing.')}});
+
+/* ---------- sound ---------- */
+let AC=null,M=null,L={},snd=false;
+function audio(){
+  if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
+  M=AC.createGain();M.gain.value=0;M.connect(AC.destination);
+  const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=260;lp.connect(M);
+  [55,55.35,82.6].forEach(f=>{const o=AC.createOscillator(),v=AC.createGain();o.type='sawtooth';o.frequency.value=f;v.gain.value=.06;o.connect(v);v.connect(lp);o.start()});
+  const buf=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const n=AC.createBufferSource();n.buffer=buf;n.loop=true;const bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=5400;bp.Q.value=9;
+  const tr=AC.createGain();tr.gain.value=.5;const lfo=AC.createOscillator();lfo.frequency.value=13;const lg=AC.createGain();lg.gain.value=.5;lfo.connect(lg);lg.connect(tr.gain);lfo.start();
+  L.cic=AC.createGain();L.cic.gain.value=0;n.connect(bp);bp.connect(tr);tr.connect(L.cic);L.cic.connect(M);n.start();
+  const h=AC.createOscillator();h.type='square';h.frequency.value=120;const hl=AC.createBiquadFilter();hl.type='lowpass';hl.frequency.value=500;L.hum=AC.createGain();L.hum.gain.value=0;h.connect(hl);hl.connect(L.hum);L.hum.connect(M);h.start();
+  world(SC[S.scene].world);
+}
+function world(w){if(!AC)return;const t=AC.currentTime;
+  L.cic.gain.setTargetAtTime(w==='day'||w==='dusk'?.5:0,t,.8);L.hum.gain.setTargetAtTime(w==='hosp'?.035:0,t,.5)}
+function chime(){if(!AC||!snd)return;const t=AC.currentTime;[1320,1980].forEach((f,i)=>{const o=AC.createOscillator(),v=AC.createGain();o.type='sine';o.frequency.value=f;v.gain.setValueAtTime(0,t+i*.08);v.gain.linearRampToValueAtTime(.12,t+i*.08+.01);v.gain.exponentialRampToValueAtTime(.0001,t+i*.08+1.2);o.connect(v);v.connect(AC.destination);o.start(t+i*.08);o.stop(t+i*.08+1.3)})}
+$('snd').onclick=()=>{audio();if(!AC)return;AC.resume?.();snd=!snd;M.gain.setTargetAtTime(snd?.5:0,AC.currentTime,.3);$('snd').textContent=snd?'Sound on':'Sound off'};
+
+/* ---------- loop ---------- */
+let fr=0;
+function loop(ms){
+  const t=ms/1000,tt=Math.floor(t*12)/12;
+  g.clearRect(0,0,320,180);SC[S.scene].draw(t,tt);
+  fr++;g.globalAlpha=.32;g.drawImage(grains[Math.floor(fr/2)%3],0,0);g.globalAlpha=1;
+  requestAnimationFrame(loop);
+}
+
+/* ---------- start ---------- */
+async function start(isNew){
+  $('title').hidden=true;
+  if(isNew){await run(async()=>{await card('I. Larva','The screen and the cell');go('room');
+    await say('Night. Your room. The only light is the laptop.','Theo Marsh, your classmate, joined an online group called the Imago Society two months ago. Three weeks ago he stopped answering.','Your thesis is about groups like this one. Tonight it doesn\'t feel like research.')});return}
+  go(S.scene);
+  if(S.scene==='farm'&&S.phase==='morning')run(morning);
+  else{hud();chips()}
+}
+$('newg').onclick=()=>{const p=S.f.psyche;S=fresh();if(p)S.f.psyche=1;start(true)};
+$('cont').onclick=()=>start(false);
+$('rst').onclick=()=>{if(busy&&!$('forum').hidden){$('forum').hidden=true;busy=false}
+  $('end').hidden=true;dlg.hidden=true;busy=false;S=fresh();save();$('title').hidden=false;$('cont').hidden=true;hud();$('chips').innerHTML=''};
+const boot=d=>{const s=(d&&d.scene)?d:load();if(s&&!s.ending){S=Object.assign(fresh(),s);$('cont').hidden=false}hud();requestAnimationFrame(loop)};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
