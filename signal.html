@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The hum — Butterfly Killswitch</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#070609" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,400&family=DM+Mono:wght@400&family=Spectral:ital,wght@0,300;0,400;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="rooms.css" />
+</head>
+<body class="signal">
+  <main class="room">
+    <h1>ZZW is still broadcasting.</h1>
+    <p class="lede">The pocket radio is where ZZW left it, and it still works. Turn the dial until the static thins out. Somebody is tapping.</p>
+    <noscript><p class="lede">This room needs JavaScript to open.</p></noscript>
+
+    <div class="piece">
+      <div class="radio">
+        <canvas aria-hidden="true"></canvas>
+        <div class="radio__info"><span><i class="lamp"></i><span class="state" role="status">static</span></span><span><b class="freq">88.0</b> MHz</span></div>
+        <label class="sr" for="dial">Radio dial</label>
+        <input id="dial" type="range" min="880" max="1080" value="880" step="1" />
+        <div class="radio__scale" aria-hidden="true"><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span></div>
+        <div class="tape" aria-label="Paper tape"><span></span></div>
+        <div class="row"><button type="button" class="sound" aria-pressed="false">Sound off</button></div>
+      </div>
+    </div>
+
+    <section class="lock" data-room="signal" data-word="830659629" data-size="5" data-after="ZZW’s note">
+      <h2 tabindex="-1">A note is taped to the back</h2>
+      <p class="carving" aria-live="polite">Sbx jfoag xyy fwekcbq. Yexru xyy uxq fz gki tcgb xyyeh mj u fpecfru sey, nqh zn xhtk jydczht zlvnuhv fl arx rhlrrv nhqiu ca.
+L flcyw xyy fzmkwu, eyk C ahzvl flkeyq lx. R gngi kbvqk jbbxpu hbw rvyq d rrgr rr zn gr aflx.
+Pv. Tlvv hzmnjvvyf. Ki byrsw r frgkvl, nqh yy xhigm vw fvbvqh r hnpi kbnw arm fwvlwx ivfg gki iifwii. Jehwj quhvv nuh mee vv xycpnijn.</p>
+      <form class="say" autocomplete="off">
+        <label for="word">Where is the hum you were not meant to hear? Five letters.</label>
+        <input id="word" name="word" type="text" maxlength="16" autocapitalize="characters" spellcheck="false" />
+        <button type="submit">Say the word</button>
+      </form>
+      <p class="reply" role="status"></p>
+      <div class="hints">
+        <ol aria-live="polite">
+          <li hidden>The signal is in the upper half of the dial. The wave on the screen gets smoother as you come closer.</li>
+          <li hidden>The tape is Morse code. A slash marks where the word starts over.</li>
+          <li hidden><code>A&nbsp;·– &nbsp; B&nbsp;–··· &nbsp; C&nbsp;–·–· &nbsp; D&nbsp;–·· &nbsp; E&nbsp;· &nbsp; F&nbsp;··–· &nbsp; G&nbsp;––· &nbsp; H&nbsp;···· &nbsp; I&nbsp;·· &nbsp; J&nbsp;·––– &nbsp; K&nbsp;–·– &nbsp; L&nbsp;·–·· &nbsp; M&nbsp;–– &nbsp; N&nbsp;–· &nbsp; O&nbsp;––– &nbsp; P&nbsp;·––· &nbsp; Q&nbsp;––·– &nbsp; R&nbsp;·–· &nbsp; S&nbsp;··· &nbsp; T&nbsp;– &nbsp; U&nbsp;··– &nbsp; V&nbsp;···– &nbsp; W&nbsp;·–– &nbsp; X&nbsp;–··– &nbsp; Y&nbsp;–·–– &nbsp; Z&nbsp;––··</code></li>
+        </ol>
+        <button type="button" class="hint">Ask for a hint</button>
+      </div>
+    </section>
+    <div class="lock">
+      <div class="actions"><a href="./">Leave by the front</a><a href="founding.html">Leave by Chapter Zero</a></div>
+      <p class="fine">Out of character: this is a puzzle in a fictional story. Nothing you type is sent anywhere. Words you solve are remembered only in this browser.</p>
+    </div>
+  </main>
+  <script src="rooms.js"></script>
+  <script>
+    (() => {
+      const { calm, tone } = Rooms;
+      const dial = document.querySelector("#dial"), freq = document.querySelector(".freq"), state = document.querySelector(".state");
+      const lamp = document.querySelector(".lamp"), tape = document.querySelector(".tape span"), cv = document.querySelector("canvas"), g = cv.getContext("2d");
+      const MARKS = "..- -. -.. . .-./", UNIT = 230;
+      let lit = false, i = 0, timer;
+      const strength = () => Math.max(0, 1 - Math.abs(dial.value - 1033) / 28);
+      const tuned = () => strength() > 0.9;
+
+      function step() {
+        clearTimeout(timer);
+        if (!tuned()) { lit = false; lamp.classList.remove("on"); return; }
+        const m = MARKS[i++ % MARKS.length];
+        tape.textContent = (tape.textContent + (m === "." ? "·" : m === "-" ? "–" : m === "/" ? " / " : " ")).slice(-60);
+        if (m === "." || m === "-") {
+          const len = m === "." ? UNIT : UNIT * 3;
+          lit = true; if (!calm) lamp.classList.add("on"); tone(620, len / 1000);
+          timer = setTimeout(() => { lit = false; lamp.classList.remove("on"); timer = setTimeout(step, UNIT); }, len);
+        } else timer = setTimeout(step, UNIT * (m === "/" ? 6 : 2));
+      }
+
+      let was = false;
+      function tune() {
+        const s = strength(), now = tuned();
+        freq.textContent = (dial.value / 10).toFixed(1);
+        dial.setAttribute("aria-valuetext", `${freq.textContent} megahertz`);
+        const next = now ? "someone is tapping" : s > 0 ? "something, very faint" : "static";
+        if (state.textContent !== next) state.textContent = next;
+        if (now && !was) {
+          i = 0; tape.textContent = "";
+          if (calm) tape.textContent = MARKS.replace(/\./g, "·").replace(/-/g, "–");
+          else step();
+        }
+        if (!now) { clearTimeout(timer); lit = false; lamp.classList.remove("on"); }
+        was = now;
+        if (calm) draw(0);
+      }
+
+      function draw(t) {
+        const w = cv.clientWidth, h = 190, d = Math.min(2, devicePixelRatio || 1);
+        if (cv.width !== Math.round(w * d)) { cv.width = Math.round(w * d); cv.height = h * d; }
+        g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h);
+        const s = strength();
+        g.strokeStyle = "#d7ff70"; g.lineWidth = 1.6; g.globalAlpha = 0.35 + 0.65 * s; g.beginPath();
+        for (let x = 0; x <= w; x += 3) {
+          const env = Math.sin((x / w) * Math.PI);
+          const wave = Math.sin(x * 0.045 + t * 0.004) * (lit ? 62 : 24) * s;
+          const y = h / 2 + env * (wave + (Math.random() - 0.5) * 92 * (1 - s));
+          x ? g.lineTo(x, y) : g.moveTo(x, y);
+        }
+        g.stroke(); g.globalAlpha = 1;
+        if (!calm) requestAnimationFrame(draw);
+      }
+      dial.addEventListener("input", tune);
+      tune(); if (!calm) requestAnimationFrame(draw);
+    })();
+  </script>
+</body>
+</html>

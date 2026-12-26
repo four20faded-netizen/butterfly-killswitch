@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The ledger — Butterfly Killswitch</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#070609" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,400&family=DM+Mono:wght@400&family=Spectral:ital,wght@0,300;0,400;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="rooms.css" />
+</head>
+<body class="ledger">
+  <main class="room">
+    <h1>Mr. Cris keeps a schedule.</h1>
+    <p class="lede">The struck-out name lifts like a cover. Underneath is a ledger in very neat handwriting. Nothing in it is an accident, including the times.</p>
+    <noscript><p class="lede">This room needs JavaScript to open.</p></noscript>
+
+    <div class="piece">
+      <div class="book">
+        <section><h2>House rules</h2><ol>
+          <li>Shut no door you would not walk back through.</li>
+          <li>Every collar is to be pressed before the wire begins to sing.</li>
+          <li>A name is chosen. It is not handed out at the gate.</li>
+          <li>Do not arrive late to a thing you have already refused.</li>
+          <li>When the signal comes a fourth time, go to it and set your terms.</li>
+          <li>Leave the key where a frightened person could find it by touch.</li>
+        </ol></section>
+        <section><h2>Appointments</h2><table>
+          <tr><td>3:23</td><td>Refuse the call</td></tr>
+          <tr><td>5:31</td><td>Refuse it again, more politely</td></tr>
+          <tr><td>6:45</td><td>Inspect the hinges</td></tr>
+          <tr><td>4:25</td><td>Lunch, alone, standing</td></tr>
+          <tr><td>1:07</td><td>Refuse a third time</td></tr>
+          <tr><td>2:05</td><td>Go anyway</td></tr>
+        </table><p>Entered in the order they were made, not the order of the clock. The hour says which. The minute says how far.</p></section>
+      </div>
+    </div>
+
+    <section class="lock" data-room="ledger" data-word="1361368734" data-size="6" data-after="Mr. Cris’s last page">
+      <h2 tabindex="-1">The last page is in cipher</h2>
+      <p class="carving" aria-live="polite">Pcsfhag, oor rl gwns.
+L prtvghb gvssh rvafg vm gvbh qmocem zfb qbah yshff pc pcvzg ciss ph frze vhpr. Hfgw rus ecrpf mpiuqrzg. W gm, rjffb cisowqe.
+Escso Eucth gmrg ocw irsq osnbwohpcaht. Kuggs tcpcgvjbj ma his fmatfgvgbb ccdpq oor eseb jh, wfrb xolr. Bbf spzrf osyce upsv mhh.</p>
+      <form class="say" autocomplete="off">
+        <label for="word">Who may be locked in? Six letters.</label>
+        <input id="word" name="word" type="text" maxlength="16" autocapitalize="characters" spellcheck="false" />
+        <button type="submit">Say the word</button>
+      </form>
+      <p class="reply" role="status"></p>
+      <div class="hints">
+        <ol aria-live="polite">
+          <li hidden>There are six rules and six appointments. No hour is later than six.</li>
+          <li hidden>Read 2:07 as the seventh letter of the second rule.</li>
+          <li hidden>Count only letters, not spaces or punctuation, and take the appointments from top to bottom.</li>
+        </ol>
+        <button type="button" class="hint">Ask for a hint</button>
+      </div>
+    </section>
+    <div class="lock">
+      <div class="actions"><a href="./">Leave by the front</a><a href="founding.html">Leave by Chapter Zero</a></div>
+      <p class="fine">Out of character: this is a puzzle in a fictional story. Nothing you type is sent anywhere. Words you solve are remembered only in this browser.</p>
+    </div>
+  </main>
+  <script src="rooms.js"></script>
+  <script>
+
+  </script>
+</body>
+</html>

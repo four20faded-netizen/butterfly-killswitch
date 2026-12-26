@@ -645,7 +645,7 @@
         body.readOnly = false;
         unburn(paper);
         charCount.textContent = "0 / 600";
-        status.innerHTML = '<span class="ash-note">Ash. Nobody will ever read it.</span>';
+        status.innerHTML = '<span class="ash-note">Ash. Nobody will ever read it.</span> <a class="ember" href="ash.html" aria-label="One ember is still lit"></a>';
         buttons.forEach((b) => (b.disabled = false));
         return;
       }
@@ -679,6 +679,21 @@
     });
 
     // GitHub Pages has no server, so pinned messages live on the Netlify site.
+  }
+
+  /* ---------- Two slow knocks ---------- */
+  const moth = document.querySelector(".knock");
+  if (moth) {
+    const note = document.querySelector(".knock__note");
+    let last = 0;
+    moth.addEventListener("click", () => {
+      const now = performance.now(), gap = now - last;
+      moth.classList.remove("is-knocked"); void moth.offsetWidth; moth.classList.add("is-knocked");
+      if (last && gap < 450) { last = now; note.textContent = "Too quick."; return; }
+      if (last && gap < 3000) { note.textContent = "Come in."; setTimeout(() => window.location.assign("record.html"), 900); last = 0; return; }
+      last = now; note.textContent = "Knock.";
+    });
+    window.addEventListener("pageshow", () => { note.textContent = ""; });
   }
 
   /* ---------- The hidden door ---------- */

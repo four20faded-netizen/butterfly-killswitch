@@ -61,8 +61,8 @@
         </div>
       </div>
 
-      <figure class="hero__sigil load" style="--d:2" aria-hidden="true">
-        <svg viewBox="-220 -220 440 440" class="moth">
+      <figure class="hero__sigil load" style="--d:2">
+        <svg aria-hidden="true" viewBox="-220 -220 440 440" class="moth">
           <defs>
             <radialGradient id="halo" cx="0" cy="0" r="220" gradientUnits="userSpaceOnUse">
               <stop offset="0" stop-color="#a983ff" stop-opacity=".32" />
@@ -102,6 +102,8 @@
           <line class="moth__switch" x1="-206" y1="0" x2="206" y2="0" />
         </svg>
         <figcaption class="hero__caption">fig. 1 — the sigil, mid-molt</figcaption>
+        <button type="button" class="knock" aria-label="The moth"></button>
+        <p class="knock__note" role="status"></p>
       </figure>
 
       <a class="scroll-cue" href="#doctrine" aria-label="Scroll to the doctrine">
@@ -221,7 +223,7 @@
         <li data-status="present"><span class="ledger__seat">I</span><span class="ledger__name">Vesper Lull</span><span class="ledger__order">Witness</span><span class="ledger__note">Counts the times you blink.</span><span class="ledger__status">present</span></li>
         <li data-status="present"><span class="ledger__seat">II</span><span class="ledger__name">Ondine Marrow</span><span class="ledger__order">Witness</span><span class="ledger__note">Has never been seen to sleep.</span><span class="ledger__status">present</span></li>
         <li data-status="molting"><span class="ledger__seat">III</span><span class="ledger__name">The Hollow Saint</span><span class="ledger__order">Witness</span><span class="ledger__note">Speaks only in the second person.</span><span class="ledger__status">molting</span></li>
-        <li data-status="struck"><span class="ledger__seat">IV</span><span class="ledger__name"><s>████████ ██████</s></span><span class="ledger__order">Witness</span><span class="ledger__note">Asked to be forgotten.</span><span class="ledger__status">struck</span></li>
+        <li data-status="struck"><span class="ledger__seat">IV</span><span class="ledger__name"><a class="seam" href="ledger.html" aria-label="A name struck from the roster"><s>████████ ██████</s></a></span><span class="ledger__order">Witness</span><span class="ledger__note">Asked to be forgotten.</span><span class="ledger__status">struck</span></li>
         <li data-status="present"><span class="ledger__seat">V</span><span class="ledger__name">Cassius Pale</span><span class="ledger__order">Keeper</span><span class="ledger__note">Keeps the jars. Labels none of them.</span><span class="ledger__status">present</span></li>
         <li data-status="present"><span class="ledger__seat">VI</span><span class="ledger__name">Mother Silk</span><span class="ledger__order">Keeper</span><span class="ledger__note">Wove the first cocoon from her own hair.</span><span class="ledger__status">present</span></li>
         <li data-status="unaccounted"><span class="ledger__seat">VII</span><span class="ledger__name">Ilse Thorne</span><span class="ledger__order">Keeper</span><span class="ledger__note">Last entry written in a different hand.</span><span class="ledger__status">unaccounted for</span></li>
@@ -229,7 +231,7 @@
         <li data-status="molting"><span class="ledger__seat">IX</span><span class="ledger__name">Lumen Ashgrove</span><span class="ledger__order">Wing</span><span class="ledger__note">Returned with too many shadows.</span><span class="ledger__status">molting</span></li>
         <li data-status="present"><span class="ledger__seat">X</span><span class="ledger__name">Sable Quietus</span><span class="ledger__order">Wing</span><span class="ledger__note">Answers before you ask.</span><span class="ledger__status">present</span></li>
         <li data-status="present"><span class="ledger__seat">XI</span><span class="ledger__name">Wren Ossuary</span><span class="ledger__order">Wing</span><span class="ledger__note">Hums a song nobody taught her.</span><span class="ledger__status">present</span></li>
-        <li data-status="vacant" class="ledger__vacant"><span class="ledger__seat">XII</span><span class="ledger__name">— vacant —</span><span class="ledger__order">Wing</span><span class="ledger__note">The chair is warm.</span><span class="ledger__status">awaiting</span></li>
+        <li data-status="vacant" class="ledger__vacant"><span class="ledger__seat">XII</span><span class="ledger__name">— vacant —</span><span class="ledger__order">Wing</span><span class="ledger__note">The <a class="seam" href="chairs.html">chair</a> is warm.</span><span class="ledger__status">awaiting</span></li>
       </ol>
       <p class="roster__fine reveal">All names, roles and histories are fictional characters in this story world.</p>
     </section>

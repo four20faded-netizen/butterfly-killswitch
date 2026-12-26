@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The thirteenth thread — Butterfly Killswitch</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#070609" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,400&family=DM+Mono:wght@400&family=Spectral:ital,wght@0,300;0,400;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="rooms.css" />
+</head>
+<body class="thirteenth">
+  <main class="room">
+    <h1>Six knots, and the thread runs on.</h1>
+    <p class="lede">Six of the founders left something behind, and each hid a word where they left it. Tie each word to its knot. Any you found in this browser are already here.</p>
+    <noscript><p class="lede">This room needs JavaScript to open.</p></noscript>
+
+    <div class="piece">
+      <ul class="knots">
+        <li data-room="signal" data-hash="830659629"><label for="k-signal">The switch</label><input id="k-signal" type="text" maxlength="12" autocapitalize="characters" autocomplete="off" spellcheck="false" /></li>
+        <li data-room="ledger" data-hash="1361368734"><label for="k-ledger">The door that opens both ways</label><input id="k-ledger" type="text" maxlength="12" autocapitalize="characters" autocomplete="off" spellcheck="false" /></li>
+        <li data-room="below" data-hash="2218173099"><label for="k-below">The thread</label><input id="k-below" type="text" maxlength="12" autocapitalize="characters" autocomplete="off" spellcheck="false" /></li>
+        <li data-room="ash" data-hash="358804415"><label for="k-ash">The flame</label><input id="k-ash" type="text" maxlength="12" autocapitalize="characters" autocomplete="off" spellcheck="false" /></li>
+        <li data-room="chairs" data-hash="402345295"><label for="k-chairs">The warm chair</label><input id="k-chairs" type="text" maxlength="12" autocapitalize="characters" autocomplete="off" spellcheck="false" /></li>
+        <li data-room="record" data-hash="2802159271"><label for="k-record">The second knock</label><input id="k-record" type="text" maxlength="12" autocapitalize="characters" autocomplete="off" spellcheck="false" /></li>
+      </ul>
+      <p class="reply tally" role="status"></p>
+      <svg class="opened" viewBox="-210 -170 420 330" aria-hidden="true" hidden><g><path pathLength="1" d="M0 -12C44 -132 178 -160 168 -64 162 -18 86 2 0 0 66 12 140 44 118 108 98 160 32 96 0 22"/><path pathLength="1" d="M0 -12C-44 -132 -178 -160 -168 -64 -162 -18 -86 2 0 0 -66 12 -140 44 -118 108 -98 160 -32 96 0 22"/></g><g><path pathLength="1" d="M0 -46C9 -30 9 60 0 82 -9 60 -9 -30 0 -46M-2 -44C-14 -80 -30 -96 -46 -100M2 -44C14 -80 30 -96 46 -100"/><path pathLength="1" d="M0 -6C50 -60 110 -96 150 -88M0 -6C-50 -60 -110 -96 -150 -88M0 10C40 30 80 60 104 98M0 10C-40 30 -80 60 -104 98"/></g></svg>
+    </div>
+
+    <section class="lock" data-room="thirteenth" data-word="2189837544" data-size="6" data-after="From the Chrysalis" hidden>
+      <h2 tabindex="-1">All six are tied</h2>
+      <p class="carving" aria-live="polite">Sbq lvg hbp jehux ppr fipkwa. Bih bwhqx gdm rqx bb buh nunmng, uaz gbx qrnm cdnvavg zcgd qg.
+Wbrnm jdm aadru u gdqewyrjbu vynp. Buh lvjo jdm qnijq uekcag ua kxrqcac, iag sbq enoerz qa wbekctk cg.
+Gmrs nua vnpy lkc pkifa, we fbbkar danev grgbnzbz. Nngm arnuevt ilbi pruy gdig bih zw arn jwvg. Oynrm ob uau lbrl lkc yler.
+E zrpyzxme zbnp gbx qrnm ohzbnm lro yaieqyq pw ulxr eb. Fr xb uwh.
+
+Dhaw Nnby</p>
+      <form class="say" autocomplete="off">
+        <label for="word">Take hold of the loose end of each word, from the top down. What does a cocoon do? Six letters.</label>
+        <input id="word" name="word" type="text" maxlength="16" autocapitalize="characters" spellcheck="false" />
+        <button type="submit">Say the word</button>
+      </form>
+      <p class="reply" role="status"></p>
+      <div class="hints">
+        <ol aria-live="polite">
+          <li hidden>Look only at how each word begins.</li>
+          <li hidden>Read the first letters from the top knot to the bottom one.</li>
+        </ol>
+        <button type="button" class="hint">Ask for a hint</button>
+      </div>
+    </section>
+    <div class="lock">
+      <div class="actions"><a href="./">Leave by the front</a><a href="founding.html">Leave by Chapter Zero</a></div>
+      <p class="fine">Out of character: this is a puzzle in a fictional story. Nothing you type is sent anywhere. Words you solve are remembered only in this browser.</p>
+    </div>
+  </main>
+  <script src="rooms.js"></script>
+  <script>
+    (() => {
+      const { words, keep, clean, hash, calm } = Rooms;
+      const lock = document.querySelector(".lock[data-word]"), tally = document.querySelector(".tally"), items = [...document.querySelectorAll(".knots li")];
+      const names = ["No", "One", "Two", "Three", "Four", "Five", "Six"];
+      const check = (li) => {
+        const w = clean(li.querySelector("input").value), ok = hash(w) === Number(li.dataset.hash);
+        li.classList.toggle("tied", ok);
+        if (ok) keep(li.dataset.room, w);
+        const n = items.filter((x) => x.classList.contains("tied")).length;
+        const text = n === 6 ? "Six knots hold." : `${names[n]} knot${n === 1 ? "" : "s"} tied so far.`;
+        if (tally.textContent !== text) tally.textContent = text;
+        lock.hidden = n < 6;
+      };
+      const found = words();
+      items.forEach((li) => { const i = li.querySelector("input"); i.value = found[li.dataset.room] || ""; i.addEventListener("input", () => check(li)); check(li); });
+      document.addEventListener("room:solved", () => {
+        const art = document.querySelector(".opened");
+        document.querySelector(".knots").hidden = tally.hidden = true; art.removeAttribute("hidden");
+        art.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
+      });
+    })();
+  </script>
+</body>
+</html>

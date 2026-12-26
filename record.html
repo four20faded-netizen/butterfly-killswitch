@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The second knock — Butterfly Killswitch</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#070609" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,400&family=DM+Mono:wght@400&family=Spectral:ital,wght@0,300;0,400;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="rooms.css" />
+</head>
+<body class="record">
+  <main class="room">
+    <h1>DJ Spell left one record on.</h1>
+    <p class="lede">It is at the end of the side. Spin it with your hand, or use the buttons. Whatever passes under the needle is written down as you hear it.</p>
+    <noscript><p class="lede">This room needs JavaScript to open.</p></noscript>
+
+    <div class="piece">
+      <div class="deck">
+        <svg class="disc" viewBox="-250 -250 500 500" aria-hidden="true">
+          <g class="platter"><circle r="236" fill="#0e0b14" stroke="#4a3f63"/><g class="grooves" fill="none" stroke="#2c2540"></g><circle r="62" fill="#b79cff"/><path d="M0 -8C14-44 44-46 40-18 38-4 20 0 0 0ZM0 -8C-14-44-44-46-40-18-38-4-20 0 0 0ZM0 4C18 6 32 14 28 28 22 40 6 26 0 10ZM0 4C-18 6-32 14-28 28-22 40-6 26 0 10Z" fill="#0e0b14"/><circle r="5" fill="#070609"/><g class="letters"></g></g>
+          <path d="M0 -248V-70" stroke="#ff6a58" stroke-width="2" opacity=".8"/><circle class="needle" r="17" fill="none" stroke="#ff6a58" stroke-width="3"/>
+        </svg>
+        <div>
+          <h2>What you heard</h2>
+          <p class="heard" aria-live="polite"></p>
+          <label class="sr" for="turn">Position on the record</label>
+          <input id="turn" type="range" min="0" max="27" value="27" step="1" />
+          <div class="row"><button type="button" data-by="-1">◀ One beat back</button><button type="button" data-by="1">One beat forward ▶</button><button type="button" class="wipe">Wipe the slate</button><button type="button" class="sound" aria-pressed="false">Sound off</button></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="lock" data-room="record" data-word="2802159271" data-size="4" data-after="DJ Spell’s note">
+      <h2 tabindex="-1">Scratched into the label</h2>
+      <p class="carving" aria-live="polite">Veybqd garcg. Lru drdrz vw.
+Ajlwheaj skhqdo ylka nq ejqlnc vi ykh rnhl hvae slwl lt ea rna qlrapwika.
+Whwg ls aihrubqe ka wha gkrang. Gk gr tdr hpeyrgqr rf Yudppru Zaer ajq suhy lt. Xelnc ryenl zonq boq jhra tlvaa, KokX'v tkb.</p>
+      <form class="say" autocomplete="off">
+        <label for="word">When do they rise? Four letters.</label>
+        <input id="word" name="word" type="text" maxlength="16" autocapitalize="characters" spellcheck="false" />
+        <button type="submit">Say the word</button>
+      </form>
+      <p class="reply" role="status"></p>
+      <div class="hints">
+        <ol aria-live="polite">
+          <li hidden>Chapter Zero says how DJ Spell played it, and which knock mattered. Read Seat XI again.</li>
+          <li hidden>Start at the end of the side and go back one beat at a time, all the way to the start.</li>
+          <li hidden>The beats come in pairs: first knock, second knock. The first letter of each pair is noise. Keep the second.</li>
+        </ol>
+        <button type="button" class="hint">Ask for a hint</button>
+      </div>
+    </section>
+    <div class="lock">
+      <div class="actions"><a href="./">Leave by the front</a><a href="founding.html">Leave by Chapter Zero</a></div>
+      <p class="fine">Out of character: this is a puzzle in a fictional story. Nothing you type is sent anywhere. Words you solve are remembered only in this browser.</p>
+    </div>
+  </main>
+  <script src="rooms.js"></script>
+  <script>
+    (() => {
+      const NS = "http://www.w3.org/2000/svg", side = "NQWVAMDPTZAFEGSQIPRMYMEZHPTM", turn = document.querySelector("#turn"), heard = document.querySelector(".heard");
+      const platter = document.querySelector(".platter"), needle = document.querySelector(".needle"), disc = document.querySelector(".disc"), letters = document.querySelector(".letters"), grooves = document.querySelector(".grooves");
+      for (let r = 72; r < 232; r += 6) { const c = document.createElementNS(NS, "circle"); c.setAttribute("r", r); grooves.append(c); }
+      const radius = (i) => 214 - i * 4.6;
+      [...side].forEach((ch, i) => {
+        const t = document.createElementNS(NS, "text");
+        t.textContent = ch; t.setAttribute("transform", `rotate(${i * 30}) translate(0 ${-radius(i) + 6})`); letters.append(t);
+      });
+      let at = 27, spin = -27 * 30;
+      const show = () => { platter.setAttribute("transform", `rotate(${spin})`); needle.setAttribute("cy", -radius(at)); turn.value = at; turn.setAttribute("aria-valuetext", `beat ${at + 1} of 28, ${side[at]}`); };
+      const hear = () => { heard.textContent = (heard.textContent + side[at]).slice(-84); Rooms.tone(at % 2 ? 92 : 68, 0.12, 0.3, "triangle"); };
+      const go = (to) => { to = Math.max(0, Math.min(27, to)); while (at !== to) { at += Math.sign(to - at); hear(); } };
+      turn.addEventListener("input", () => { go(Number(turn.value)); spin = -at * 30; show(); });
+      document.querySelectorAll("[data-by]").forEach((b) => b.addEventListener("click", () => { go(at + Number(b.dataset.by)); spin = -at * 30; show(); }));
+      document.querySelector(".wipe").addEventListener("click", () => { heard.textContent = side[at]; });
+      let last = null;
+      const angle = (e) => { const b = disc.getBoundingClientRect(); return (Math.atan2(e.clientY - b.top - b.height / 2, e.clientX - b.left - b.width / 2) * 180) / Math.PI; };
+      disc.addEventListener("pointerdown", (e) => { last = angle(e); disc.setPointerCapture(e.pointerId); });
+      disc.addEventListener("pointermove", (e) => {
+        if (last === null) return;
+        let d = angle(e) - last; last += d; d = ((d + 540) % 360) - 180;
+        spin = Math.max(-27 * 30, Math.min(0, spin + d)); go(Math.round(-spin / 30)); show();
+      });
+      const drop = () => { if (last !== null) { last = null; spin = -at * 30; show(); } };
+      disc.addEventListener("pointerup", drop); disc.addEventListener("pointercancel", drop);
+      heard.textContent = side[at]; show();
+    })();
+  </script>
+</body>
+</html>

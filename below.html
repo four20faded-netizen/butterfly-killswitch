@@ -172,7 +172,8 @@
       <p class="carving" aria-live="polite">Uwh igqvgkv ppr izwqey sjl sudhwjkv ppr rajm.
 Gnw btbuj sif twrme zza jbzlku. Vz ao warq sprxw E bvkv ppr zznmnj.
 Odig egq trll qx gnwnm pgf obne. Odig egq knxjemq jgsv pgf nmfz.
-Fke praij. Rbwng qugn prxw kxrtk xwgn owgf, gfz wak udivx ao agodh enxe.</p>
+Fke praij. Rbwng qugn prxw kxrtk xwgn owgf, gfz wak udivx ao agodh enxe.
+VHJ ok obvrd xzbgvyifzajo. Vt Udiczwn Hrxg, lzryk kv gnw ompufz phs.</p>
       <form autocomplete="off">
         <label for="word">Five plates, five letters. Say the word.</label>
         <input id="word" name="word" type="text" maxlength="12" autocapitalize="characters" spellcheck="false" />
@@ -191,7 +192,7 @@ Fke praij. Rbwng qugn prxw kxrtk xwgn owgf, gfz wak udivx ao agodh enxe.</p>
         <button type="button" class="again">Fall again</button>
         <a href="./">Climb back up</a>
       </div>
-      <p class="fine">Out of character: this is a puzzle in a fictional story. Nothing you type here is sent or saved.</p>
+      <p class="fine">Out of character: this is a puzzle in a fictional story. Nothing you type is sent anywhere. Words you solve are remembered only in this browser.</p>
     </section>
   </main>
 
@@ -306,6 +307,7 @@ Fke praij. Rbwng qugn prxw kxrtk xwgn owgf, gfz wak udivx ao agodh enxe.</p>
           input.select();
           return;
         }
+        try { localStorage.setItem("bk-words", JSON.stringify({ ...JSON.parse(localStorage.getItem("bk-words") || "{}"), below: word })); } catch {}
         const plain = unpick(code, word);
         root.classList.add("solved");
         document.querySelector("#lock-title").textContent = "HooK’s last note";

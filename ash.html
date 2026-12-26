@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The ember — Butterfly Killswitch</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#070609" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,400&family=DM+Mono:wght@400&family=Spectral:ital,wght@0,300;0,400;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="rooms.css" />
+</head>
+<body class="ash">
+  <main class="room">
+    <h1>Rebel Ghost left you a blank page.</h1>
+    <p class="lede">It is not blank. Hold the match close and move slowly.</p>
+    <noscript><p class="lede">This room needs JavaScript to open.</p></noscript>
+
+    <div class="piece">
+      <div class="sheet">
+        <canvas width="1000" height="640" role="img" aria-label="A dark page. Heat brings up a line of writing, a row of six symbols, and the key that explains them."></canvas>
+        <i class="match" hidden></i>
+      </div>
+      <p class="sr described" role="status"></p>
+      <div class="row"><button type="button" class="all">Hold the match to the whole page</button></div>
+    </div>
+
+    <section class="lock" data-room="ash" data-word="358804415" data-size="6" data-after="Rebel Ghost’s note">
+      <h2 tabindex="-1">The back of the page</h2>
+      <p class="carving" aria-live="polite">Bnrzx. Mb uatr pwuxmw iuvgg.
+B wmz sqki bu zg ymzyg vtqm gal dixz gpx pqmub bx ugqm. Rsc jb vhx wcr bai wrq wgi it nxhpwml.
+Vha ou nvw wqz qwpr, guh thss zvzxh. Auzmhrm nna uimt xmxtqtt bai tgfb vlioe wg xpk ewlxmx jikq.</p>
+      <form class="say" autocomplete="off">
+        <label for="word">What do the six marks tell you to do?</label>
+        <input id="word" name="word" type="text" maxlength="16" autocapitalize="characters" spellcheck="false" />
+        <button type="submit">Say the word</button>
+      </form>
+      <p class="reply" role="status"></p>
+      <div class="hints">
+        <ol aria-live="polite">
+          <li hidden>Warm the whole page. There is a key in the lower half.</li>
+          <li hidden>Each symbol is the piece of the grid that surrounds a letter. A dot means the second grid of that shape.</li>
+          <li hidden>The first symbol is two lines meeting at the upper left, with no dot. Find the box in the first grid with walls only on its top and left.</li>
+        </ol>
+        <button type="button" class="hint">Ask for a hint</button>
+      </div>
+    </section>
+    <div class="lock">
+      <div class="actions"><a href="./">Leave by the front</a><a href="founding.html">Leave by Chapter Zero</a></div>
+      <p class="fine">Out of character: this is a puzzle in a fictional story. Nothing you type is sent anywhere. Words you solve are remembered only in this browser.</p>
+    </div>
+  </main>
+  <script src="rooms.js"></script>
+  <script>
+    (() => {
+      const cv = document.querySelector(".sheet canvas"), g = cv.getContext("2d"), match = document.querySelector(".match"), W = 1000, H = 640;
+      const layer = () => Object.assign(document.createElement("canvas"), { width: W, height: H });
+      const page = layer(), soot = layer(), p = page.getContext("2d"), s = soot.getContext("2d");
+
+      // The page underneath
+      const bg = p.createRadialGradient(500, 300, 60, 500, 320, 640);
+      bg.addColorStop(0, "#e6c896"); bg.addColorStop(1, "#a86f3c");
+      p.fillStyle = bg; p.fillRect(0, 0, W, H);
+      p.strokeStyle = p.fillStyle = "#35130a"; p.lineCap = "round"; p.textAlign = "center"; p.textBaseline = "middle";
+      const line = (...q) => { p.beginPath(); for (let i = 0; i < q.length; i += 4) { p.moveTo(q[i], q[i + 1]); p.lineTo(q[i + 2], q[i + 3]); } p.stroke(); };
+      const dot = (x, y, r) => { p.beginPath(); p.arc(x, y, r, 0, 7); p.fill(); };
+      p.font = "italic 38px Georgia, serif"; p.fillText("To see what will not burn, you must", 500, 78);
+
+      function mark(n, x, y, z) { // n: 0-25
+        p.lineWidth = 6; const a = x - z, b = x + z, c = y - z, d = y + z;
+        if (n < 18) {
+          const k = n % 9, col = k % 3, row = Math.floor(k / 3);
+          if (row > 0) line(a, c, b, c); if (row < 2) line(a, d, b, d);
+          if (col > 0) line(a, c, a, d); if (col < 2) line(b, c, b, d);
+          if (n > 8) dot(x, y, 7);
+        } else {
+          const k = (n - 18) % 4;
+          if (k === 0) line(a, c, x, d, x, d, b, c);
+          if (k === 1) line(a, c, b, y, b, y, a, d);
+          if (k === 2) line(b, c, a, y, a, y, b, d);
+          if (k === 3) line(a, d, x, c, x, c, b, d);
+          if (n > 21) dot(x, k === 0 ? y - 12 : k === 3 ? y + 12 : y, 7);
+        }
+      }
+      [8,6,13,8,19,4].forEach((n, i) => mark(n, 200 + i * 120, 200, 36));
+
+      p.font = "26px Georgia, serif"; p.lineWidth = 3;
+      const L = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      [0, 1].forEach((q) => {
+        const x = 150 + q * 220, y = 455, u = 52;
+        for (const o of [-0.5, 0.5]) line(x - 1.5 * u, y + o * u, x + 1.5 * u, y + o * u, x + o * u, y - 1.5 * u, x + o * u, y + 1.5 * u);
+        for (let k = 0; k < 9; k++) {
+          const cx = x + ((k % 3) - 1) * u, cy = y + (Math.floor(k / 3) - 1) * u;
+          p.fillText(L[q * 9 + k], cx, cy - (q ? 5 : 0)); if (q) dot(cx, cy + 15, 3.5);
+        }
+      });
+      [0, 1].forEach((q) => {
+        const x = 610 + q * 220, y = 455, u = 76;
+        line(x - u, y - u, x + u, y + u, x + u, y - u, x - u, y + u);
+        [[0, -50], [-54, 0], [54, 0], [0, 50]].forEach(([dx, dy], k) => { p.fillText(L[18 + q * 4 + k], x + dx, y + dy - (q ? 5 : 0)); if (q) dot(x + dx, y + dy + 15, 3.5); });
+      });
+
+      // The soot on top
+      s.fillStyle = "#120d10"; s.fillRect(0, 0, W, H);
+      for (let i = 0; i < 5000; i++) { s.fillStyle = `rgba(${60 + Math.random() * 40},${45 + Math.random() * 20},50,${Math.random() * 0.16})`; s.fillRect(Math.random() * W, Math.random() * H, 1 + Math.random() * 5, 1); }
+      const paint = () => { g.globalAlpha = 1; g.drawImage(page, 0, 0); g.drawImage(soot, 0, 0); };
+      const heat = (x, y) => {
+        const r = s.createRadialGradient(x, y, 0, x, y, 78);
+        r.addColorStop(0, "rgba(0,0,0,.5)"); r.addColorStop(1, "rgba(0,0,0,0)");
+        s.globalCompositeOperation = "destination-out"; s.fillStyle = r; s.fillRect(x - 78, y - 78, 156, 156); s.globalCompositeOperation = "source-over";
+        paint();
+      };
+      paint();
+      const move = (e) => {
+        const b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
+        match.hidden = false; match.style.transform = `translate(${x}px, ${y}px)`;
+        heat((x / b.width) * W, (y / b.height) * H);
+      };
+      cv.addEventListener("pointermove", move); cv.addEventListener("pointerdown", move);
+      cv.addEventListener("pointerleave", () => { match.hidden = true; });
+      document.querySelector(".all").addEventListener("click", (e) => {
+        s.clearRect(0, 0, W, H); paint(); e.target.hidden = true;
+        document.querySelector(".described").textContent = "The page reads: To see what will not burn, you must, followed by six symbols. They are pigpen cipher for: I, G, N, I, T, E.";
+      });
+    })();
+  </script>
+</body>
+</html>
