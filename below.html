@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Below — Butterfly Killswitch</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,400&family=DM+Mono:wght@400&family=Spectral:wght@300;400&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.add("js");</script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      background: #000;
+      color: #dcd7e8;
+      font-family: "DM Mono", ui-monospace, monospace;
+      overflow: hidden;
+    }
+    a, button { color: inherit; font: inherit; }
+
+    /* the shaft walls rushing upward */
+    .shaft {
+      position: fixed;
+      inset: 0;
+      background:
+        repeating-linear-gradient(0deg, transparent 0 60px, rgba(255, 106, 88, 0.05) 60px 62px, transparent 62px 140px),
+        linear-gradient(90deg, #0d0709 0%, #000 22%, #000 78%, #0d0709 100%);
+      background-size: 100% 280px, 100% 100%;
+    }
+    .falling .shaft { animation: rush 0.35s linear infinite; }
+    .landed .shaft { animation: none; }
+    @keyframes rush { to { background-position: 0 -280px, 0 0; } }
+
+    .depth {
+      position: fixed;
+      top: 18px;
+      left: 20px;
+      z-index: 5;
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255, 106, 88, 0.75);
+    }
+
+    .stage {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      perspective: 900px;
+    }
+
+    .shot {
+      position: absolute;
+      width: min(78vw, 720px);
+      height: auto;
+      border: 1px solid rgba(220, 215, 232, 0.15);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.9);
+      opacity: 0;
+      will-change: transform, opacity, filter;
+      pointer-events: none;
+    }
+    .shot.is-passing { animation: pass var(--dur, 0.55s) cubic-bezier(0.3, 0, 0.7, 1) forwards; }
+    @keyframes pass {
+      0%   { opacity: 0;   transform: translate(var(--x), 70vh) rotate(var(--r)) scale(0.82); filter: blur(6px) brightness(0.6); }
+      25%  { opacity: 1;   filter: blur(0) brightness(1); }
+      60%  { opacity: 1;   filter: blur(0) brightness(1.05); }
+      100% { opacity: 0;   transform: translate(calc(var(--x) * -1), -80vh) rotate(calc(var(--r) * -1)) scale(1.12); filter: blur(8px) brightness(0.5); }
+    }
+
+    .shot.is-final {
+      animation: settle 1.6s cubic-bezier(0.2, 0.7, 0.1, 1) forwards;
+    }
+    @keyframes settle {
+      0%   { opacity: 0; transform: translateY(40vh) scale(0.9); filter: blur(6px); }
+      60%  { opacity: 0.85; transform: translateY(-6px) scale(1); filter: blur(0); }
+      100% { opacity: 0.55; transform: translateY(0) scale(1); filter: blur(0) grayscale(0.4); }
+    }
+
+    .landed .stage { animation: thud 0.45s ease-out; }
+    @keyframes thud {
+      0% { transform: translateY(0); }
+      25% { transform: translateY(14px); }
+      55% { transform: translateY(-5px); }
+      100% { transform: translateY(0); }
+    }
+
+    /* the floor: plates on HooK's line, then the cipher */
+    .floor {
+      display: none;
+      position: relative;
+      z-index: 6;
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      padding: 84px 20px 90px;
+    }
+    html:not(.js) body, .landed body { overflow: auto; }
+    html:not(.js) .floor, .landed .floor { display: block; }
+    html:not(.js) .stage, html:not(.js) .depth, .landed .stage { display: none; }
+    .landed .depth { position: absolute; }
+    .landed .floor { animation: thud 0.45s ease-out, arrive 1.2s ease both; }
+    .still .floor { animation: none; }
+    @keyframes arrive { from { opacity: 0; } }
+
+    h1, h2 { font-family: "Bodoni Moda", Georgia, serif; font-style: italic; font-weight: 400; color: #f3efe6; line-height: 1.1; text-wrap: balance; }
+    h1 { font-size: clamp(2.1rem, 6vw, 4rem); }
+    h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); }
+    p { font-family: Spectral, Georgia, serif; font-weight: 300; font-size: 1.12rem; line-height: 1.65; max-width: 58ch; }
+    .lede { margin-top: 18px; }
+
+    .plates { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 26px; margin: 48px 0 64px; }
+    .plates li { flex: 0 1 min(100%, 540px); }
+    .plates li:nth-child(odd) { transform: rotate(-0.7deg); }
+    .plates li:nth-child(even) { transform: rotate(0.6deg); }
+    .plates img { display: block; width: 100%; height: auto; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.8); }
+    .plates b { display: none; font-family: "Bodoni Moda", Georgia, serif; font-style: italic; font-weight: 400; font-size: 2rem; color: #ff6a58; text-align: center; padding-top: 8px; }
+    .solved .plates b { display: block; }
+
+    .lock { max-width: 760px; margin: 0 auto; }
+    .carving { max-width: none; white-space: pre-line; margin: 22px 0 30px; font-family: "DM Mono", ui-monospace, monospace; font-weight: 400; font-size: 0.98rem; line-height: 1.9; color: #b3abc4; }
+    .solved .carving { color: #f3efe6; }
+    form { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+    label { flex: 1 1 100%; font-size: 0.85rem; }
+    input {
+      flex: 1 1 200px; min-width: 0; min-height: 48px; padding: 8px 14px;
+      background: #0d0709; border: 1px solid rgba(220, 215, 232, 0.4); color: #f3efe6;
+      font: inherit; font-size: 1.1rem; text-transform: uppercase; border-radius: 0;
+    }
+    button, .actions a {
+      min-height: 48px; padding: 12px 18px; border: 1px solid rgba(220, 215, 232, 0.4); background: transparent;
+      font-size: 0.85rem; text-decoration: none; cursor: pointer; transition: border-color 0.3s, color 0.3s;
+    }
+    button:hover, .actions a:hover { border-color: #ff6a58; color: #ff6a58; }
+    :focus-visible { outline: 2px solid #ff6a58; outline-offset: 3px; }
+    .floor:focus { outline: none; }
+    .reply { min-height: 1.7em; margin-top: 14px; color: #ff8a7a; }
+    .hints { margin-top: 26px; }
+    .hints ol { list-style: none; }
+    .hints li { font-family: Spectral, Georgia, serif; font-weight: 300; font-size: 1.05rem; line-height: 1.6; margin-top: 14px; }
+    .hints a { color: #ff8a7a; }
+    .solved form, .solved .hints, .solved .reply { display: none; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 44px; }
+    .fine { margin-top: 40px; font-size: 0.95rem; color: #a49cb5; }
+    [hidden] { display: none !important; }
+    html:not(.js) form, html:not(.js) .hints, html:not(.js) .again { display: none; }
+  </style>
+</head>
+<body>
+  <div class="shaft" aria-hidden="true"></div>
+  <p class="depth" aria-hidden="true"><span class="depth__n">0</span> ft below the floor</p>
+
+  <div class="stage" aria-hidden="true"></div>
+
+  <main class="floor" tabindex="-1">
+    <h1>HooK left the line in place.</h1>
+    <p class="lede">One plate for every place the thread was tied off on the way down. They came loose when you fell, and they are not in the order HooK hung them.</p>
+
+    <ul class="plates">
+      <li data-depth="140"><img src="assets/below/shadow.svg" width="920" height="620" alt="140 feet. A many-eyed shadow with a gap in it the shape of a person; a lit match in the gap. Six knots on the line. In a ring of twelve seats numbered clockwise from the top, seat 8 is lit." /><b></b></li>
+      <li data-depth="20"><img src="assets/below/wire.svg" width="920" height="620" alt="20 feet. A cocoon hanging from a power line above a road, and an open hatch in the road. Three knots on the line. Seat 2 is lit." /><b></b></li>
+      <li data-depth="180"><img src="assets/below/wings.svg" width="920" height="620" alt="180 feet. A great pair of moth wings under a new moon. One knot on the line. Seat 10 is lit." /><b></b></li>
+      <li data-depth="100"><img src="assets/below/cave.svg" width="920" height="620" alt="100 feet. A cave with one narrow, bright way through. Four knots on the line. Seat 1 is lit." /><b></b></li>
+      <li data-depth="60"><img src="assets/below/coats.svg" width="920" height="620" alt="60 feet. Five empty coats hanging from a rail. Five knots on the line. Seat 3 is lit." /><b></b></li>
+    </ul>
+
+    <section class="lock" aria-labelledby="lock-title">
+      <h2 id="lock-title">Something is carved into the floor</h2>
+      <p class="carving" aria-live="polite">Uwh igqvgkv ppr izwqey sjl sudhwjkv ppr rajm.
+Gnw btbuj sif twrme zza jbzlku. Vz ao warq sprxw E bvkv ppr zznmnj.
+Odig egq trll qx gnwnm pgf obne. Odig egq knxjemq jgsv pgf nmfz.
+Fke praij. Rbwng qugn prxw kxrtk xwgn owgf, gfz wak udivx ao agodh enxe.</p>
+      <form autocomplete="off">
+        <label for="word">Five plates, five letters. Say the word.</label>
+        <input id="word" name="word" type="text" maxlength="12" autocapitalize="characters" spellcheck="false" />
+        <button type="submit">Say it to the floor</button>
+      </form>
+      <p class="reply" role="status"></p>
+      <div class="hints">
+        <ol aria-live="polite">
+          <li hidden>HooK wrote the depth on every plate. Begin with the shallowest.</li>
+          <li hidden>Twelve seats, and one is lit. Seat I is at the top; count clockwise. Then find who sits there in <a href="founding.html" target="_blank" rel="noopener">Chapter Zero</a>.</li>
+          <li hidden>The knots count letters into that founder’s name. Ignore dots and spaces, and take the letter you land on.</li>
+        </ol>
+        <button type="button" class="hint">Ask for a hint</button>
+      </div>
+      <div class="actions">
+        <button type="button" class="again">Fall again</button>
+        <a href="./">Climb back up</a>
+      </div>
+      <p class="fine">Out of character: this is a puzzle in a fictional story. Nothing you type here is sent or saved.</p>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (calm) root.classList.add("still");
+
+      const pics = [...document.querySelectorAll(".plates img")].map((im) => im.src);
+      const floor = document.querySelector(".floor");
+      const stage = document.querySelector(".stage");
+      const depthEl = document.querySelector(".depth__n");
+      const again = document.querySelector(".again");
+      const timers = [];
+      let depthTimer;
+
+      // Warm the cache so no frame arrives blank mid-fall.
+      const ready = Promise.all(pics.map((src) => new Promise((res) => {
+        const im = new Image();
+        im.onload = im.onerror = res;
+        im.src = src;
+      })));
+
+      // Each picture is on screen for about half a second, so nothing flickers faster than ~2 times a second.
+      const sequence = [0, 1, 2, 3, 4, 2, 0, 3, 1];
+      const spacing = 480;
+
+      function fall() {
+        timers.forEach(clearTimeout);
+        timers.length = 0;
+        clearInterval(depthTimer);
+        stage.replaceChildren();
+        root.classList.remove("landed");
+        window.scrollTo(0, 0);
+        root.classList.add("falling");
+
+        const start = performance.now();
+        depthTimer = setInterval(() => {
+          const t = (performance.now() - start) / 1000;
+          depthEl.textContent = Math.min(200, Math.round(200 * Math.pow(t / 4.5, 1.6)));
+        }, 60);
+
+        sequence.forEach((i, k) => {
+          timers.push(setTimeout(() => {
+            const img = document.createElement("img");
+            img.className = "shot";
+            img.src = pics[i];
+            img.alt = "";
+            const side = k % 2 ? 1 : -1;
+            img.style.setProperty("--x", `${side * (4 + Math.random() * 10)}vw`);
+            img.style.setProperty("--r", `${side * (2 + Math.random() * 7)}deg`);
+            img.style.setProperty("--dur", `${0.5 + Math.random() * 0.15}s`);
+            stage.appendChild(img);
+            img.classList.add("is-passing");
+            img.addEventListener("animationend", () => img.remove(), { once: true });
+          }, k * spacing));
+        });
+
+        timers.push(setTimeout(() => {
+          clearInterval(depthTimer);
+          root.classList.remove("falling");
+          root.classList.add("landed");
+          depthEl.textContent = 200;
+          stage.replaceChildren();
+          floor.focus({ preventScroll: true });
+          if (navigator.vibrate) navigator.vibrate(60);
+        }, sequence.length * spacing + 250));
+      }
+
+      if (calm) {
+        depthEl.textContent = 200;
+        root.classList.add("landed");
+        again.hidden = true;
+      } else {
+        again.addEventListener("click", fall);
+        ready.then(fall);
+      }
+
+      /* ---------- The word on the floor ---------- */
+      const form = document.querySelector("form");
+      const input = document.querySelector("#word");
+      const reply = document.querySelector(".reply");
+      const carving = document.querySelector(".carving");
+      const hint = document.querySelector(".hint");
+      const list = document.querySelector(".plates");
+      const code = carving.textContent;
+
+      const hash = (s) => {
+        let h = 2166136261;
+        for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
+        return h;
+      };
+      // Each letter steps back by the matching letter of the word.
+      const unpick = (text, key) => {
+        let i = 0;
+        return text.replace(/[a-z]/gi, (c) => {
+          const base = c < "a" ? 65 : 97;
+          const by = key.charCodeAt(i++ % key.length) - 65;
+          return String.fromCharCode(((c.charCodeAt(0) - base - by + 26) % 26) + base);
+        });
+      };
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const word = input.value.toUpperCase().replace(/[^A-Z]/g, "");
+        if (!word) { reply.textContent = "The floor is listening."; return; }
+        if (hash(word) !== 2218173099) {
+          reply.textContent = hash([...word].sort().join("")) === 123340539
+            ? "Those are the right letters. HooK did not climb down in that order."
+            : word.length === 5 ? "The floor does not move." : "Five plates. Five letters.";
+          input.select();
+          return;
+        }
+        const plain = unpick(code, word);
+        root.classList.add("solved");
+        document.querySelector("#lock-title").textContent = "HooK’s last note";
+        [...list.children]
+          .sort((a, b) => a.dataset.depth - b.dataset.depth)
+          .forEach((li, i) => { li.querySelector("b").textContent = word[i]; list.append(li); });
+        document.querySelector(".lock").scrollIntoView({ block: "center" });
+        if (calm) { carving.textContent = plain; return; }
+        let n = 0;
+        const tick = setInterval(() => {
+          n += 2;
+          carving.textContent = plain.slice(0, n) + code.slice(n);
+          if (n >= plain.length) clearInterval(tick);
+        }, 30);
+      });
+
+      hint.addEventListener("click", () => {
+        const next = document.querySelector(".hints li[hidden]");
+        if (next) next.hidden = false;
+        if (!document.querySelector(".hints li[hidden]")) hint.hidden = true;
+        else hint.textContent = "Ask for another";
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -362,7 +362,16 @@
     <span>Fictional worldbuilding project</span>
     <span class="footer__sep">◈</span>
     <span>Every door here opens both ways</span>
+    <button type="button" class="hatch" aria-label="Lift the trap door" data-trapdoor="below.html"><span class="hatch__ring" aria-hidden="true"></span></button>
   </footer>
+
+  <div class="trap-overlay" hidden aria-hidden="true">
+    <div class="trap-overlay__floor">
+      <div class="trap-overlay__pit"></div>
+      <div class="trap-overlay__leaf trap-overlay__leaf--l"></div>
+      <div class="trap-overlay__leaf trap-overlay__leaf--r"></div>
+    </div>
+  </div>
 
   <div class="door-overlay" hidden aria-hidden="true">
     <div class="door-overlay__frame">
