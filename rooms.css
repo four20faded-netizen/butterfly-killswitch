@@ -56,7 +56,7 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--accent); curs
 .book td:first-child { width: 5em; font-family: var(--mono); color: #a3271b; }
 .book p { margin-top: 20px; font-style: italic; font-weight: 400; }
 
-/* Rebelduster */
+/* Rebelghoster */
 .ash { --accent: #ff8a5a; }
 .sheet { position: relative; }
 .sheet canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: none; box-shadow: 0 30px 80px #000; }

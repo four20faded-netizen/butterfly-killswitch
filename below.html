@@ -169,11 +169,11 @@
 
     <section class="lock" aria-labelledby="lock-title">
       <h2 id="lock-title">Something is carved into the floor</h2>
-      <p class="carving" aria-live="polite">Uwh fgqvghv ppr fzwqev sjl srdhwjhv ppr oajm.
-Gkw btbrj sif qwrme wza jbwlku. Vw ao waoq spruw E bvhv ppr wznmng.
-Odig bgq tril qx gkwnm pdf obnb. Odig bgq knujemq ggsv pdf nmfw.
-Fke poaij. Rywng qrgn pruw kxrqk xwgk owgf, dfz wah udivu ao agldh enue.
-VHJ lk obvod xzbdvyifwajo. Vq Udicwwn Hrug, lzrvk kv gkw omprfz php.</p>
+      <p class="carving" aria-live="polite">Uwh igqvgkv ppr izwqey sjl sudhwjkv ppr rajm.
+Gnw btbuj sif twrme zza jbzlku. Vz ao warq sprxw E bvkv ppr zznmnj.
+Odig egq trll qx gnwnm pgf obne. Odig egq knxjemq jgsv pgf nmfz.
+Fke praij. Rbwng qugn prxw kxrtk xwgn owgf, gfz wak udivx ao agodh enxe.
+VHJ ok obvrd xzbgvyifzajo. Vt Udiczwn Hrxg, lzryk kv gnw ompufz phs.</p>
       <form autocomplete="off">
         <label for="word">Five plates, five letters. Say the word.</label>
         <input id="word" name="word" type="text" maxlength="12" autocapitalize="characters" spellcheck="false" />
@@ -300,8 +300,8 @@ VHJ lk obvod xzbdvyifwajo. Vq Udicwwn Hrug, lzrvk kv gkw omprfz php.</p>
         e.preventDefault();
         const word = input.value.toUpperCase().replace(/[^A-Z]/g, "");
         if (!word) { reply.textContent = "The floor is listening."; return; }
-        if (hash(word) !== 2083805052) {
-          reply.textContent = hash([...word].sort().join("")) === 2059696250
+        if (hash(word) !== 2218173099) {
+          reply.textContent = hash([...word].sort().join("")) === 123340539
             ? "Those are the right letters. HooK did not climb down in that order."
             : word.length === 5 ? "The floor does not move." : "Five plates. Five letters.";
           input.select();
