@@ -640,7 +640,9 @@
       if (action === "burn") {
         // Never sent anywhere: it only exists until the flame reaches it.
         body.readOnly = true;
-        await burn(paper);
+        const fd = new FormData(form);
+        const note = { text: body.value.trim(), author: (fd.get("author") || "").trim(), mark: fd.get("symbol") || "" };
+        if (!(window.burnNote && (await window.burnNote(paper, note)))) await burn(paper);
         body.value = "";
         body.readOnly = false;
         unburn(paper);

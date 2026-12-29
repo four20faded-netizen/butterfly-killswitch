@@ -2604,3 +2604,8 @@ h2 {
 @keyframes knocked { from { box-shadow: 0 0 0 0 rgba(255, 79, 163, .6); } to { box-shadow: 0 0 0 46px rgba(255, 79, 163, 0); } }
 .knock__note { position: absolute; inset: auto 0 6%; text-align: center; font-family: var(--display); font-style: italic; font-size: 1.3rem; color: var(--mist); pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .seam, .knock.is-knocked { animation: none; } .ember { animation: none; opacity: 1; } }
+
+/* ---------- A note on fire (drawn by burn-note.js) ---------- */
+.burn-scene { position: absolute; z-index: 70; pointer-events: none; }
+.paper { transition: opacity .5s; }
+.paper.is-lifted { opacity: 0; }
